@@ -59,11 +59,11 @@ p{margin:0 0 1em}
   animation:headingLight 6s linear infinite}
 @keyframes headingLight{from{background-position:0% 50%}to{background-position:100% 50%}}
 .brand-text small{font-size:14px;color:#2b0d05;font-weight:700;text-shadow:0 1px 0 rgba(255,246,214,.75)}
-.header-gif{height:78px;width:112px;object-fit:cover;object-position:50% 40%;flex-shrink:0;pointer-events:none;margin-left:14px;mix-blend-mode:screen;filter:saturate(1.25) contrast(1.12) brightness(1.06);
+.header-gif{height:78px;width:112px;object-fit:cover;object-position:50% 40%;flex-shrink:0;pointer-events:none;margin-left:auto;margin-right:auto;mix-blend-mode:screen;filter:saturate(1.25) contrast(1.12) brightness(1.06);
   -webkit-mask-image:radial-gradient(ellipse 62% 62% at 50% 48%,#000 30%,rgba(0,0,0,.55) 55%,transparent 82%);
   mask-image:radial-gradient(ellipse 62% 62% at 50% 48%,#000 30%,rgba(0,0,0,.55) 55%,transparent 82%)}
-.nav{display:flex;gap:14px;margin-left:auto;flex-wrap:nowrap;white-space:nowrap}
-.nav a{text-decoration:none;color:#3a1206;font-size:14px;font-weight:700;padding:4px 0;border-bottom:2px solid transparent;white-space:nowrap}
+.nav{display:flex;gap:16px;margin-left:0;flex-wrap:nowrap;white-space:nowrap}
+.nav a{text-decoration:none;color:#3a1206;font-size:15px;font-weight:700;padding:4px 0;border-bottom:2px solid transparent;white-space:nowrap}
 .nav a:hover{color:#fff;border-color:#fff}
 .header-actions{display:flex;align-items:center;gap:10px;margin-left:auto}
 .nav+.header-actions{margin-left:0}
