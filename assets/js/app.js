@@ -71,7 +71,7 @@
     "p3d": { hi: "सावन और पर्व के दिनों में कतार से बचने के लिए पास।", en: "A pass to skip the queue during Sawan and festivals." },
     "p4t": { hi: "धर्मशाला", en: "Dharamshala" },
     "p4d": { hi: "मंदिर परिसर में रुकने की व्यवस्था — फोन से बुकिंग।", en: "Stay inside the temple premises — book by phone." },
-    "puja.note": { hi: "बुकिंग व जानकारी के लिए फोन करें: रवि कानन (निदेशक) — 6203051369", en: "For booking and details call Ravi Kanan (Director) — 6203051369" },
+    "puja.note": { hi: "बुकिंग व जानकारी के लिए ईमेल करें: रवि कांत (निदेशक) — babasidhhnathfoundation@gmail.com", en: "For booking and details email Ravi Kant (Director) — babasidhhnathfoundation@gmail.com" },
 
     "daan.kicker": { hi: "दान", en: "Donate" },
     "daan.h2": { hi: "मंदिर जीर्णोद्धार में सहयोग करें", en: "Support the temple's restoration" },
@@ -98,8 +98,8 @@
     "s1d": { hi: "बाबा सिद्धनाथ मंदिर, बराबर पहाड़, मखदुमपुर, जहानाबाद, बिहार", en: "Baba Siddhnath Mandir, Barabar Pahad, Makhdumpur, Jehanabad, Bihar" },
     "s2t": { hi: "फाउंडेशन कार्यालय", en: "Foundation office" },
     "s2d": { hi: "बाबा सिद्धनाथ मंदिर जीर्णोद्धार सेवा फाउंडेशन, तेलहारा (नालंदा), बिहार – 801306", en: "Baba Siddhnath Mandir Jirnodhar Seva Foundation, Telhara (Nalanda), Bihar – 801306" },
-    "s3t": { hi: "फोन", en: "Phone" },
-    "s3d": { hi: "रवि कानन, निदेशक", en: "Ravi Kanan, Director" },
+    "s3t": { hi: "ईमेल", en: "Email" },
+    "s3d": { hi: "रवि कांत, निदेशक", en: "Ravi Kant, Director" },
     "s4t": { hi: "दूरी", en: "Distance" },
     "s4d": { hi: "पटना से ~75 किमी · गया से ~50 किमी · जहानाबाद से ~25 किमी · मखदुमपुर से ~12 किमी", en: "About 75 km from Patna · 50 km from Gaya · 25 km from Jehanabad · 12 km from Makhdumpur" },
     "sampark.lead": { hi: "पैदल रास्ता पातालगंगा, गऊघाट/हथियाबोर और बावन सीढ़ी से मंदिर तक जाता है।", en: "Footpaths climb to the temple from Patal Ganga, Gaughat/Hathiyabore and Bawan Seedhi." },
@@ -107,7 +107,7 @@
 
     "foot.name": { hi: "बाबा सिद्धनाथ मंदिर जीर्णोद्धार सेवा फाउंडेशन", en: "Baba Siddhnath Mandir Jirnodhar Seva Foundation" },
     "foot.place": { hi: "तेलहारा (नालंदा), बिहार – 801306", en: "Telhara (Nalanda), Bihar – 801306" },
-    "foot.tech": { hi: "तकनीकी सहयोग: RGT Memorial Foundation", en: "Technical support: RGT Memorial Foundation" }
+    "foot.tech": { hi: "RGT Memorial Foundation द्वारा प्रबंधित एवं तकनीकी सहयोग", en: "Managed & technical support by RGT Memorial Foundation" }
   };
 
   var lang = "hi";
