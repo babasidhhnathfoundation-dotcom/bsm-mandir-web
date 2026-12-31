@@ -179,7 +179,7 @@
       ? "बाबा सिद्धनाथ मंदिर · बराबर पहाड़, मखदुमपुर, जहानाबाद"
       : "Baba Siddhnath Mandir · Barabar Pahad, Makhdumpur, Jehanabad";
     var btn = document.getElementById("langBtn");
-    if (btn) btn.textContent = l === "hi" ? "English" : "हिंदी";
+    if (btn) btn.textContent = l === "hi" ? "ENG" : "हिं";
     try { localStorage.setItem("bsm-lang", l); } catch (e) {}
   }
 
