@@ -54,11 +54,11 @@ p{margin:0 0 1em}
   background-size:200% 100%;
   -webkit-background-clip:text;background-clip:text;
   color:transparent;-webkit-text-fill-color:transparent;
-  filter:drop-shadow(0 1px 0 rgba(255,246,214,.75)) drop-shadow(0 0 8px rgba(255,240,190,.55));
+  filter:drop-shadow(0 0 1.5px rgba(255,246,214,.95)) drop-shadow(0 0 12px rgba(255,240,190,.8));
   animation:headingLight 6s linear infinite}
 @keyframes headingLight{from{background-position:0% 50%}to{background-position:100% 50%}}
 .brand-text small{font-size:14px;color:#2b0d05;font-weight:700;text-shadow:0 1px 0 rgba(255,246,214,.75)}
-.header-gif{height:78px;width:112px;object-fit:cover;object-position:50% 40%;flex-shrink:0;pointer-events:none;mix-blend-mode:screen;filter:saturate(1.25) contrast(1.12) brightness(1.06);
+.header-gif{height:78px;width:112px;object-fit:cover;object-position:50% 40%;flex-shrink:0;pointer-events:none;margin-left:14px;mix-blend-mode:screen;filter:saturate(1.25) contrast(1.12) brightness(1.06);
   -webkit-mask-image:radial-gradient(ellipse 62% 62% at 50% 48%,#000 30%,rgba(0,0,0,.55) 55%,transparent 82%);
   mask-image:radial-gradient(ellipse 62% 62% at 50% 48%,#000 30%,rgba(0,0,0,.55) 55%,transparent 82%)}
 .nav{display:flex;gap:20px;margin-left:auto;flex-wrap:wrap}
