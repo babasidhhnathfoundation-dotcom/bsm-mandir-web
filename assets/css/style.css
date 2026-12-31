@@ -31,20 +31,22 @@ p{margin:0 0 1em}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:#3a1206;flex-shrink:0}
 .brand img{width:94px;height:78px;object-fit:fill;border-radius:12px;flex-shrink:0}
 .brand-text{display:flex;flex-direction:column;line-height:1.2;position:relative;overflow:hidden;padding:2px 6px}
-.trishul{position:absolute;left:0;top:62%;width:100%;height:0;pointer-events:none;z-index:2}
-.trishul svg{position:absolute;top:0;left:100%;height:17px;width:auto;transform:translate(0,-50%);animation:trishulSweep 6s linear infinite;filter:drop-shadow(0 0 5px rgba(255,215,110,.9))}
+.trishul{position:absolute;left:0;top:57%;width:100%;height:0;pointer-events:none;z-index:3}
+.trishul svg{position:absolute;top:0;left:100%;height:26px;width:auto;transform:translate(0,-50%) rotate(-18deg);animation:trishulSweep 4.5s linear infinite;filter:drop-shadow(0 0 6px rgba(255,215,110,.95)) drop-shadow(0 0 2px rgba(110,40,0,.8))}
 @keyframes trishulSweep{
-  0%{left:100%;opacity:0;transform:translate(0,-50%) rotate(-12deg) scale(.9)}
-  8%{opacity:1}
-  80%{opacity:1}
-  100%{left:0%;opacity:0;transform:translate(-100%,-50%) rotate(-12deg) scale(1.05)}
+  0%{left:100%;opacity:0;transform:translate(0,-50%) rotate(-18deg) scale(.85)}
+  6%{opacity:1}
+  82%{opacity:1}
+  100%{left:0%;opacity:0;transform:translate(-100%,-50%) rotate(-18deg) scale(1.1)}
 }
-.brand-text strong{font-size:26px;font-weight:800;letter-spacing:.01em;animation:headingColor 7s ease-in-out infinite}
+.brand-text strong{font-size:26px;font-weight:800;letter-spacing:.01em;animation:headingColor 6s linear infinite}
 @keyframes headingColor{
-  0%,100%{color:#3a1206;text-shadow:0 0 0 rgba(255,215,120,0)}
-  25%{color:#7a1010;text-shadow:0 0 10px rgba(255,210,120,.55)}
-  50%{color:#8a5200;text-shadow:0 0 12px rgba(255,235,150,.6)}
-  75%{color:#5b1508;text-shadow:0 0 10px rgba(255,210,120,.45)}
+  0%,100%{color:#2b0d05;text-shadow:0 1px 2px rgba(0,0,0,.35)}
+  15%{color:#fff6e0;text-shadow:0 0 14px rgba(255,235,150,.95),0 1px 2px rgba(0,0,0,.45)}
+  32%{color:#ffd21f;text-shadow:0 0 16px rgba(255,210,60,.95),0 1px 2px rgba(0,0,0,.45)}
+  50%{color:#c40d16;text-shadow:0 0 14px rgba(255,160,110,.85),0 1px 2px rgba(0,0,0,.4)}
+  68%{color:#fff0b8;text-shadow:0 0 14px rgba(255,235,150,.9),0 1px 2px rgba(0,0,0,.45)}
+  85%{color:#7a1f1f;text-shadow:0 0 10px rgba(255,200,120,.6),0 1px 2px rgba(0,0,0,.35)}
 }
 .brand-text small{font-size:14px;color:#5a2a0d;font-weight:600}
 .header-gif{height:78px;width:112px;object-fit:cover;object-position:50% 40%;flex-shrink:0;pointer-events:none;mix-blend-mode:screen;filter:saturate(1.25) contrast(1.12) brightness(1.06);
