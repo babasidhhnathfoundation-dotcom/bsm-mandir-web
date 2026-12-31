@@ -115,6 +115,21 @@ p{margin:0 0 1em}
 .gallery figure.wide img{aspect-ratio:16/7}
 .gallery figcaption{padding:12px 16px;font-size:14px;color:var(--muted);font-weight:600}
 
+/* foundation */
+.facts{list-style:none;padding:0;margin:26px 0 34px;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}
+.facts li{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;text-align:center;box-shadow:var(--shadow)}
+.facts strong{display:block;font-size:22px;color:var(--maroon)}
+.facts span{font-size:13px;color:var(--muted);font-weight:600}
+.sub-h{margin:30px 0 0;font-size:22px}
+.reg-list{margin-top:18px}
+
+/* downloads */
+.downloads{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:12px}
+.downloads li{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 18px;box-shadow:var(--shadow)}
+.downloads strong{display:block;font-size:17px}
+.downloads span{font-size:13px;color:var(--muted)}
+.downloads .btn.small{white-space:nowrap;text-decoration:none}
+
 /* contact */
 .contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;margin:26px 0}
 .contact-grid .card p{font-size:15px;line-height:1.55}
