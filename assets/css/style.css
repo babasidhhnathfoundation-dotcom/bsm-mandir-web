@@ -119,8 +119,9 @@ p{margin:0 0 1em}
 .site-footer{background:var(--deep);color:#f5e6d3;padding:34px 0;text-align:center;margin-top:0}
 .site-footer p{margin:0 0 6px}
 .site-footer .small{font-size:13px;color:#d9bfa8}
-.foot-partner{margin-top:18px;display:flex;flex-direction:column;align-items:center;gap:8px}
-.foot-partner img{width:150px;height:auto;border-radius:10px;background:#eef5fb;padding:4px}
+.foot-logos{display:flex;justify-content:center;align-items:center;gap:22px;margin-bottom:14px;flex-wrap:wrap}
+.foot-logos img{height:86px;width:auto;border-radius:10px;background:#fff;padding:3px}
+.foot-line{font-size:14px;color:#f5e6d3;font-weight:600;margin-bottom:14px}
 
 /* responsive */
 @media (max-width:860px){

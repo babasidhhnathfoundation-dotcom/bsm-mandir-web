@@ -107,7 +107,7 @@
 
     "foot.name": { hi: "बाबा सिद्धनाथ मंदिर जीर्णोद्धार सेवा फाउंडेशन", en: "Baba Siddhnath Mandir Jirnodhar Seva Foundation" },
     "foot.place": { hi: "तेलहारा (नालंदा), बिहार – 801306", en: "Telhara (Nalanda), Bihar – 801306" },
-    "foot.tech": { hi: "RGT Memorial Foundation द्वारा प्रबंधित एवं तकनीकी सहयोग", en: "Managed & technical support by RGT Memorial Foundation" }
+    "foot.tech": { hi: "बाबा सिद्धनाथ मंदिर जीर्णोद्धार सेवा फाउंडेशन द्वारा प्रबंधित एवं RGT Memorial Foundation द्वारा तकनीकी सहयोग", en: "Managed by Baba Siddhnath Mandir Jirnodhar Seva Foundation · Technical support by RGT Memorial Foundation" }
   };
 
   var lang = "hi";
