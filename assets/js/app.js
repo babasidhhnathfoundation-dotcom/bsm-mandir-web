@@ -84,6 +84,27 @@
     "daan.bankV": { hi: "पंजाब नेशनल बैंक (PNB), तेलहारा", en: "Punjab National Bank (PNB), Telhara" },
     "daan.cats": { hi: "दान श्रेणियाँ: जीर्णोद्धार · अन्नदान · सामान्य दान", en: "Donation categories: Restoration · Annadan · General donation" },
 
+    "pay.h3": { hi: "Razorpay से ऑनलाइन दान", en: "Donate online with Razorpay" },
+    "pay.sub": { hi: "UPI, कार्ड या नेटबैंकिंग से — सुरक्षित Razorpay पेमेंट पेज।", en: "UPI, card or netbanking — a secure Razorpay payment page." },
+    "pay.name": { hi: "आपका नाम", en: "Your name" },
+    "pay.phone": { hi: "मोबाइल (वैकल्पिक)", en: "Mobile (optional)" },
+    "pay.category": { hi: "दान श्रेणी", en: "Donation category" },
+    "pay.cat1": { hi: "जीर्णोद्धार", en: "Restoration" },
+    "pay.cat2": { hi: "अन्नदान", en: "Annadan" },
+    "pay.cat3": { hi: "सामान्य दान", en: "General donation" },
+    "pay.amount": { hi: "राशि (₹)", en: "Amount (₹)" },
+    "pay.btn": { hi: "Razorpay से दान करें", en: "Donate with Razorpay" },
+    "pay.loading": { hi: "पेमेंट पेज खुल रहा है…", en: "Opening the payment page…" },
+    "pay.verifying": { hi: "भुगतान की जाँच हो रही है…", en: "Verifying the payment…" },
+    "pay.success": { hi: "धन्यवाद! आपका दान दर्ज हो गया। बाबा सिद्धनाथ आपका कल्याण करें।", en: "Thank you! Your donation is recorded. Baba Siddhnath bless you." },
+    "pay.demo": { hi: "ऑनलाइन पेमेंट अभी उपलब्ध नहीं — कृपया UPI QR या बैंक विवरण से दान करें।", en: "Online payment is not available right now — please use the UPI QR or bank details." },
+    "pay.errName": { hi: "कृपया अपना नाम लिखें।", en: "Please enter your name." },
+    "pay.errPhone": { hi: "मोबाइल नंबर 10 अंकों का सही लिखें।", en: "Please enter a valid 10-digit mobile number." },
+    "pay.errAmount": { hi: "राशि कम से कम ₹11 रखें।", en: "Amount must be at least ₹11." },
+    "pay.errNet": { hi: "सर्वर से संपर्क नहीं हो पाया — कृपया दोबारा कोशिश करें।", en: "Could not reach the server — please try again." },
+    "pay.errVerify": { hi: "भुगतान की पुष्टि नहीं हो सकी — कृपया संपर्क करें।", en: "Payment could not be verified — please contact us." },
+    "pay.errPay": { hi: "भुगतान पूरा नहीं हुआ — कृपया दोबारा कोशिश करें।", en: "Payment did not complete — please try again." },
+
     "gallery.kicker": { hi: "गैलरी", en: "Gallery" },
     "gallery.h2": { hi: "मंदिर की झलक", en: "Glimpses of the temple" },
     "g1": { hi: "मंदिर परिसर, बराबर पहाड़", en: "Temple premises, Barabar Hills" },
@@ -216,6 +237,92 @@
       document.body.removeChild(ta);
     }
   });
+
+  /* ---------- Razorpay donation ---------- */
+  var API_BASE = 'https://br-dry-sky-bi3frdo0-api.compute.c-5.ap-southeast-1.aws.neon.tech';
+  var payForm = document.getElementById('payForm');
+  var payBtn = document.getElementById('payBtn');
+  var payMsg = document.getElementById('payMsg');
+
+  function payMessage(key, ok) {
+    var e = T[key];
+    payMsg.textContent = e ? e[lang] : key;
+    payMsg.classList.toggle('ok', !!ok);
+  }
+
+  function loadRazorpay() {
+    return new Promise(function (resolve, reject) {
+      if (window.Razorpay) return resolve();
+      var s = document.createElement('script');
+      s.src = 'https://checkout.razorpay.com/v1/checkout.js';
+      s.onload = function () { resolve(); };
+      s.onerror = function () { reject(new Error('script')); };
+      document.head.appendChild(s);
+    });
+  }
+
+  if (payForm) {
+    payForm.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var name = document.getElementById('payName').value.trim();
+      var phone = document.getElementById('payPhone').value.trim();
+      var category = document.getElementById('payCategory').value;
+      var amount = parseInt(document.getElementById('payAmount').value, 10);
+
+      if (name.length < 2) { payMessage('pay.errName'); return; }
+      if (phone && !/^[6-9][0-9]{9}$/.test(phone)) { payMessage('pay.errPhone'); return; }
+      if (!amount || amount < 11) { payMessage('pay.errAmount'); return; }
+
+      payBtn.disabled = true;
+      payMessage('pay.loading');
+
+      fetch(API_BASE + '/api/donations/order', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name: name, phone: phone, category: category, amount: amount })
+      }).then(function (r) {
+        if (!r.ok) throw new Error('order');
+        return r.json();
+      }).then(function (d) {
+        if (d.demo || !d.keyId) { payBtn.disabled = false; payMessage('pay.demo'); return; }
+        return loadRazorpay().then(function () {
+          var rzp = new window.Razorpay({
+            key: d.keyId,
+            amount: d.amountPaise,
+            currency: d.currency || 'INR',
+            name: 'बाबा सिद्धनाथ मंदिर जीर्णोद्धार सेवा फाउंडेशन',
+            description: category,
+            order_id: d.orderId,
+            prefill: { name: name, contact: phone },
+            theme: { color: '#e07a1f' },
+            handler: function (resp) {
+              payMessage('pay.verifying');
+              fetch(API_BASE + '/api/donations/verify', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                  donationId: d.donationId,
+                  razorpay_order_id: resp.razorpay_order_id,
+                  razorpay_payment_id: resp.razorpay_payment_id,
+                  razorpay_signature: resp.razorpay_signature
+                })
+              }).then(function (v) {
+                if (!v.ok) throw new Error('verify');
+                return v.json();
+              }).then(function () {
+                payBtn.disabled = false;
+                payMessage('pay.success', true);
+                payForm.reset();
+                document.getElementById('payAmount').value = 501;
+              }).catch(function () { payBtn.disabled = false; payMessage('pay.errVerify'); });
+            }
+          });
+          rzp.on('payment.failed', function () { payBtn.disabled = false; payMessage('pay.errPay'); });
+          rzp.open();
+        });
+      }).catch(function () { payBtn.disabled = false; payMessage('pay.errNet'); });
+    });
+  }
 
   apply(lang);
 })();

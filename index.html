@@ -234,6 +234,35 @@
           <p class="daan-cats" data-i18n="daan.cats">दान श्रेणियाँ: जीर्णोद्धार · अन्नदान · सामान्य दान</p>
         </div>
       </div>
+
+      <div class="pay-box">
+        <h3 data-i18n="pay.h3">Razorpay से ऑनलाइन दान</h3>
+        <p class="pay-sub" data-i18n="pay.sub">UPI, कार्ड या नेटबैंकिंग से — सुरक्षित Razorpay पेमेंट पेज।</p>
+        <form id="payForm" class="pay-form" novalidate>
+          <div class="pay-field">
+            <label for="payName" data-i18n="pay.name">आपका नाम</label>
+            <input id="payName" name="name" type="text" required maxlength="80" autocomplete="name">
+          </div>
+          <div class="pay-field">
+            <label for="payPhone" data-i18n="pay.phone">मोबाइल (वैकल्पिक)</label>
+            <input id="payPhone" name="phone" type="tel" maxlength="10" inputmode="numeric">
+          </div>
+          <div class="pay-field">
+            <label for="payCategory" data-i18n="pay.category">दान श्रेणी</label>
+            <select id="payCategory" name="category">
+              <option value="जीर्णोद्धार" data-i18n="pay.cat1">जीर्णोद्धार</option>
+              <option value="अन्नदान" data-i18n="pay.cat2">अन्नदान</option>
+              <option value="सामान्य दान" data-i18n="pay.cat3">सामान्य दान</option>
+            </select>
+          </div>
+          <div class="pay-field">
+            <label for="payAmount" data-i18n="pay.amount">राशि (₹)</label>
+            <input id="payAmount" name="amount" type="number" min="11" step="1" value="501" required>
+          </div>
+          <button class="btn primary" id="payBtn" type="submit" data-i18n="pay.btn">Razorpay से दान करें</button>
+        </form>
+        <p class="pay-msg" id="payMsg" role="status"></p>
+      </div>
     </div>
   </section>
 
