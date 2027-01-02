@@ -115,6 +115,46 @@
     "sp.ref1": { hi: "Google Maps पर देखें", en: "View on Google Maps" },
     "sp.ref2": { hi: "जहानाबाद जिला वेबसाइट", en: "Jehanabad district website" },
 
+    "ph.parichay.k": { hi: "परिचय", en: "About" },
+    "ph.parichay.h": { hi: "बाबा सिद्धनाथ मंदिर", en: "Baba Siddhnath Mandir" },
+    "ph.parichay.d": { hi: "बराबर पहाड़ की सबसे ऊँची चोटी पर विराजमान — मगध का हिमालय, मगध का बाबाधाम", en: "Seated on the highest peak of Barabar Hills — the Himalaya of Magadh, the Babadham of Magadh" },
+
+    "ph.itihas.k": { hi: "इतिहास", en: "History" },
+    "ph.itihas.h": { hi: "हजारों साल की गाथा", en: "A story of thousands of years" },
+    "ph.itihas.d": { hi: "मौर्यकालीन गुफाएँ, गुप्तकालीन मंदिर और बराबर की पौराणिक कथाएँ", en: "Mauryan caves, the Gupta-period temple and the legends of Barabar" },
+
+    "ph.darshan.k": { hi: "दर्शन", en: "Darshan" },
+    "ph.darshan.h": { hi: "दर्शन एवं आरती", en: "Darshan and aarti" },
+    "ph.darshan.d": { hi: "चौबीसों घंटे दर्शन — आरती का समय और पहुँचने की जानकारी", en: "Darshan round the clock — aarti timings and how to reach" },
+
+    "ph.puja.k": { hi: "पूजा-सेवा", en: "Puja & Seva" },
+    "ph.puja.h": { hi: "पूजा, दर्शन पास और धर्मशाला", en: "Puja, darshan pass and dharamshala" },
+    "ph.puja.d": { hi: "पूजा, दर्शन पास और धर्मशाला — बुकिंग की जानकारी", en: "Puja, darshan pass and dharamshala — how to book" },
+
+    "ph.daan.k": { hi: "दान", en: "Donate" },
+    "ph.daan.h": { hi: "मंदिर जीर्णोद्धार में सहयोग करें", en: "Support the temple restoration" },
+    "ph.daan.d": { hi: "UPI, QR, बैंक और Razorpay — सुरक्षित ऑनलाइन दान", en: "UPI, QR, bank and Razorpay — secure online donation" },
+
+    "ph.gallery.k": { hi: "गैलरी", en: "Gallery" },
+    "ph.gallery.h": { hi: "मंदिर की झलक", en: "Glimpses of the temple" },
+    "ph.gallery.d": { hi: "तस्वीरें, वीडियो और YouTube चैनल", en: "Photos, videos and the YouTube channel" },
+
+    "ph.foundation.k": { hi: "फाउंडेशन", en: "Foundation" },
+    "ph.foundation.h": { hi: "बाबा सिद्धनाथ मंदिर जीर्णोद्धार सेवा फाउंडेशन", en: "Baba Siddhnath Mandir Jirnodhar Seva Foundation" },
+    "ph.foundation.d": { hi: "परिचय, सेवा-इतिहास और पंजीयन विवरण", en: "About, history of seva and registration details" },
+
+    "ph.downloads.k": { hi: "डाउनलोड", en: "Downloads" },
+    "ph.downloads.h": { hi: "डाउनलोड", en: "Downloads" },
+    "ph.downloads.d": { hi: "ऐप, दस्तावेज़, सूचना, मीडिया और अन्य", en: "App, documents, notices, media and more" },
+
+    "ph.sampark.k": { hi: "संपर्क", en: "Contact" },
+    "ph.sampark.h": { hi: "कैसे पहुँचें", en: "How to reach" },
+    "ph.sampark.d": { hi: "पता, ईमेल, दूरी और पहुँचने के रास्ते", en: "Address, email, distance and routes" },
+
+    "ph.login.k": { hi: "फाउंडेशन लॉगिन", en: "Foundation login" },
+    "ph.login.h": { hi: "फाउंडेशन लॉगिन", en: "Foundation login" },
+    "ph.login.d": { hi: "श्रेणी चुनें और PIN से लॉगिन करें", en: "Pick a category and log in with the PIN" },
+
     "itihas.kicker": { hi: "इतिहास", en: "History" },
     "itihas.h2": { hi: "हजारों साल की गाथा", en: "A story of thousands of years" },
     "t1w": { hi: "3री शताब्दी ईसा पूर्व", en: "3rd century BCE" },

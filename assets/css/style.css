@@ -327,3 +327,14 @@ html[lang="en"] .nav a{padding:4px 3px}
 .ref-link{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-size:14px;font-weight:700;color:var(--maroon);background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 14px;box-shadow:0 2px 6px rgba(120,60,20,.08)}
 .ref-link:hover{background:var(--maroon);color:#fff}
 .ref-link::after{content:"↗";font-size:12px}
+
+/* page hero banner (inner pages) */
+.page-hero{position:relative;color:#fff;padding:56px 0 44px;overflow:hidden;
+  background:linear-gradient(115deg,#6b2700 0%,#b34700 48%,#c9660f 100%)}
+.page-hero::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:url('../img/shiv-pattern.svg') center/420px 385px repeat;opacity:.5;mix-blend-mode:screen}
+.page-hero .wrap{position:relative;z-index:1}
+.page-hero .kicker{color:#ffd88a;margin-bottom:4px}
+.page-hero h1{font-size:clamp(26px,4.2vw,42px);font-weight:800;margin:0 0 8px;color:#fff6e0;text-shadow:0 2px 14px rgba(0,0,0,.25)}
+.page-hero p{font-size:clamp(15px,1.8vw,18px);color:#ffe9c4;max-width:760px;margin:0}
+@media (max-width:860px){ .page-hero{padding:40px 0 32px} }
