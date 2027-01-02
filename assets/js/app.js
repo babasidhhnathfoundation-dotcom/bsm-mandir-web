@@ -9,6 +9,7 @@
     "nav.daan": { hi: "दान", en: "Donate" },
     "nav.gallery": { hi: "गैलरी", en: "Gallery" },
     "nav.sampark": { hi: "संपर्क", en: "Contact" },
+    "nav.home": { hi: "होम", en: "Home" },
 
     "hero.eyebrow": { hi: "बराबर पहाड़ · मखदुमपुर · जहानाबाद, बिहार", en: "Barabar Pahad · Makhdumpur · Jehanabad, Bihar" },
     "hero.title": { hi: "बाबा सिद्धनाथ मंदिर", en: "Baba Siddhnath Mandir" },

@@ -11,7 +11,7 @@
   --shadow:0 10px 30px rgba(77,16,16,.10);
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:96px}
+html{scroll-behavior:smooth;scroll-padding-top:96px;overflow-x:hidden}
 body{
   margin:0;background:var(--cream);color:var(--ink);
   font-family:'Noto Sans Devanagari','Noto Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
@@ -30,7 +30,7 @@ p{margin:0 0 1em}
 .header-row{display:flex;align-items:center;gap:14px;min-height:88px}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:#3a1206;flex-shrink:0}
 .brand img{width:94px;height:78px;object-fit:fill;border-radius:12px;flex-shrink:0;filter:drop-shadow(0 2px 5px rgba(70,30,0,.45)) drop-shadow(0 0 10px rgba(255,215,120,.55))}
-.brand-text{display:flex;flex-direction:column;line-height:1.45;position:relative;padding:4px 10px;background:transparent}
+.brand-text{display:flex;flex-direction:column;line-height:1.45;position:relative;padding:4px 10px;background:transparent;overflow:hidden}
 .trishul{position:relative;height:0;width:100%;pointer-events:none;z-index:3;margin:5px 0}
 .tri-move{position:absolute;top:0;left:100%;height:48px;aspect-ratio:64/200;transform:translate(0,-50%) rotate(-90deg);animation:trishulSweep 7s linear infinite;filter:drop-shadow(0 0 6px rgba(255,215,110,.95)) drop-shadow(0 0 2px rgba(110,40,0,.8))}
 .tri-move svg{display:block;height:100%;width:100%}
@@ -62,7 +62,7 @@ p{margin:0 0 1em}
 .header-gif{height:78px;width:112px;object-fit:cover;object-position:50% 40%;flex-shrink:0;pointer-events:none;margin-left:auto;margin-right:auto;mix-blend-mode:screen;filter:saturate(1.25) contrast(1.12) brightness(1.06);
   -webkit-mask-image:radial-gradient(ellipse 62% 62% at 50% 48%,#000 30%,rgba(0,0,0,.55) 55%,transparent 82%);
   mask-image:radial-gradient(ellipse 62% 62% at 50% 48%,#000 30%,rgba(0,0,0,.55) 55%,transparent 82%)}
-.nav{display:flex;gap:16px;margin-left:0;flex-wrap:nowrap;white-space:nowrap}
+.nav{display:flex;gap:12px;margin-left:0;flex-wrap:nowrap;white-space:nowrap}
 .nav a{text-decoration:none;color:#3a1206;font-size:15px;font-weight:700;padding:4px 0;border-bottom:2px solid transparent;white-space:nowrap}
 .nav a:hover{color:#fff;border-color:#fff}
 .header-actions{display:flex;align-items:center;gap:10px;margin-left:auto}
@@ -231,8 +231,8 @@ p{margin:0 0 1em}
 .login-panel{margin-top:16px;padding:16px 18px;border:1px solid var(--line);border-radius:12px;background:var(--cream)}
 
 /* English text is wider: keep the header on one line */
-html[lang="en"] .nav a{font-size:12.5px}
-html[lang="en"] .nav{gap:11px}
+html[lang="en"] .nav a{font-size:11.5px}
+html[lang="en"] .nav{gap:8px}
 html[lang="en"] .brand-text strong{font-size:22px}
 html[lang="en"] .brand-text small{font-size:12.5px}
 html[lang="en"] .header-row{gap:10px}
@@ -267,3 +267,29 @@ html[lang="en"] .header-row{gap:10px}
 .cam-feed{margin-top:8px;height:110px;border-radius:8px;background:#1b1210;color:#ffd9a8;display:flex;align-items:center;justify-content:center;font-size:12px;text-align:center;padding:6px}
 .cam-ai{margin-top:6px;font-size:12px;color:var(--muted)}
 .cam-ai.alert{color:#b3261e;font-weight:700}
+
+/* nav icons + home hint + Shiva background pattern */
+.nav a{display:inline-flex;align-items:center;gap:5px}
+.nav-ic{width:14px;height:14px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.crumb{padding:16px 0 0;font-size:14px}
+.home-link{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-weight:700;color:var(--maroon);background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 14px}
+.home-link:hover{background:var(--maroon);color:#fff}
+.section,.section.alt{background-image:url('../img/shiv-pattern.svg');background-size:420px 385px;background-repeat:repeat}
+
+@media (max-width:1320px){
+  .nav{gap:8px}
+  .nav a{font-size:13px}
+  .nav-ic{width:12px;height:12px}
+  html[lang="en"] .nav a{font-size:11px}
+}
+@media (max-width:1100px){
+  .nav-ic{display:none}
+  .nav{gap:8px}
+  .nav a{font-size:12.5px}
+  html[lang="en"] .nav a{font-size:11px}
+}
+@media (max-width:920px){
+  .nav a{font-size:11.5px}
+  .nav{gap:5px}
+  html[lang="en"] .nav a{font-size:10px}
+}
