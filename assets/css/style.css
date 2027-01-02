@@ -321,3 +321,9 @@ html[lang="en"] .nav a{padding:4px 3px}
 
 @media (max-width:1320px){ html[lang="en"] .nav a{padding:4px 1px;font-size:10.5px} }
 @media (max-width:960px){ html[lang="en"] .nav a{padding:4px 2px;font-size:9.5px} }
+
+/* reference links */
+.refs{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0 0}
+.ref-link{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-size:14px;font-weight:700;color:var(--maroon);background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 14px;box-shadow:0 2px 6px rgba(120,60,20,.08)}
+.ref-link:hover{background:var(--maroon);color:#fff}
+.ref-link::after{content:"↗";font-size:12px}
