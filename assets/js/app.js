@@ -107,14 +107,17 @@
 
     "q.kicker": { hi: "वेबसाइट के पन्ने", en: "Site pages" },
     "q.h2": { hi: "कहाँ जाना है?", en: "Where would you like to go?" },
-    "fd.loginNote": { hi: "फाउंडेशन कर्मचारी हैं? फाउंडेशन लॉगिन पर जाएँ।", en: "Foundation staff? Go to the foundation login." },
+    "fd.loginNote": { hi: "फाउंडेशन कर्मचारी हैं?", en: "Foundation staff?" },
+    "fd.loginLink": { hi: "फाउंडेशन लॉगिन", en: "Foundation login" },
 
     "login.kicker": { hi: "फाउंडेशन लॉगिन", en: "Foundation login" },
     "login.h2": { hi: "फाउंडेशन लॉगिन", en: "Foundation login" },
     "login.lead": { hi: "अपनी श्रेणी चुनें और फाउंडेशन के बैकएंड में सेट किया गया PIN डालें।", en: "Pick your category and enter the PIN set in the foundation backend." },
     "login.role": { hi: "उपयोगकर्ता श्रेणी", en: "User category" },
     "login.roleAdmin": { hi: "एडमिन", en: "Admin" },
-    "login.roleExec": { hi: "एग्ज़ीक्यूटिव", en: "Executive" },
+    "login.roleSecurity": { hi: "सिक्योरिटी", en: "Security" },
+    "login.rolePrabandhak": { hi: "प्रबंधक", en: "Manager" },
+    "login.roleAccountant": { hi: "अकाउंटेंट", en: "Accountant" },
     "login.pin": { hi: "PIN", en: "PIN" },
     "login.btn": { hi: "लॉगिन करें", en: "Log in" },
     "login.loading": { hi: "लॉगिन हो रहा है…", en: "Logging in…" },
@@ -354,8 +357,10 @@
     loginMsg.textContent = e ? e[lang] : key;
   }
 
+  var ROLE_KEYS = { admin: 'login.roleAdmin', security: 'login.roleSecurity', prabandhak: 'login.rolePrabandhak', accountant: 'login.roleAccountant' };
+
   function showLoggedIn(role) {
-    var roleKey = role === 'admin' ? 'login.roleAdmin' : 'login.roleExec';
+    var roleKey = ROLE_KEYS[role] || '';
     var label = T[roleKey] ? T[roleKey][lang] : role;
     loginPanel.hidden = false;
     loginForm.hidden = true;
