@@ -434,3 +434,7 @@ html[lang="en"] .nav a{padding:4px 3px}
 .yt-btn.primary{background:#ffd45e;border-color:#ffd45e;color:#4a2400}
 .yt-btn.primary:hover{background:#fff;border-color:#fff;color:#7a1f1f}
 @media (max-width:600px){ .yt-card{padding:14px} .yt-play{width:44px;height:44px} .yt-txt strong{font-size:15px} }
+
+/* app promo card variant */
+.app-card{background:linear-gradient(120deg,#0f4c3a,#1e7a46 60%,#2f9e5f)}
+.app-card .yt-play{color:#1e7a46}

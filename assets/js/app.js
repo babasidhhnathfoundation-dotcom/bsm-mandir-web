@@ -126,6 +126,10 @@
     "yt.sub": { hi: "दर्शन, आरती, सावन मेला और मंदिर की झलक के वीडियो — नए वीडियो के लिए चैनल Subscribe करें और घंटी दबाएँ।", en: "Videos of darshan, aarti, Sawan mela and the temple — Subscribe to the channel and press the bell for new videos." },
     "yt.subBtn": { hi: "Subscribe करें", en: "Subscribe" },
     "yt.visitBtn": { hi: "चैनल देखें", en: "Visit the channel" },
+    "apppromo.title": { hi: "बाबा सिद्धनाथ मंदिर Android ऐप — डाउनलोड करें", en: "Baba Siddhnath Mandir Android app — download now" },
+    "apppromo.sub": { hi: "ऐप से दान, दर्शन और सभी बुकिंग आसानी से करें — APK डाउनलोड सेक्शन में उपलब्ध है।", en: "Donate, darshan and all bookings easily in the app — the APK is in the Downloads section." },
+    "apppromo.btn": { hi: "ऐप डाउनलोड करें", en: "Download the app" },
+    "apppromo.btn2": { hi: "डाउनलोड पेज", en: "Downloads page" },
 
     "fd.ref1": { hi: "MCA पर CIN सत्यापित करें", en: "Verify the CIN on MCA" },
     "fd.ref2": { hi: "पंजीयन दस्तावेज़ डाउनलोड", en: "Download registration documents" },
