@@ -300,7 +300,7 @@
     "dl.catMediaH": { hi: "मीडिया", en: "Media" },
     "dl.catMiscH": { hi: "अन्य", en: "Misc" },
     "dl.appName": { hi: "बाबा सिद्धनाथ मंदिर Android ऐप", en: "Baba Siddhnath Mandir Android app" },
-    "dl.appSub": { hi: "APK · Android · दान, दर्शन और बुकिंग सब एक ऐप में", en: "APK · Android · donations, darshan and bookings in one app" },
+    "dl.appSub": { hi: "v1.8.31 · APK · Android · दान, दर्शन और बुकिंग सब एक ऐप में", en: "v1.8.31 · APK · Android · donations, darshan and bookings in one app" },
     "dl.appBtn": { hi: "ऐप डाउनलोड करें", en: "Download app" },
     "m1t": { hi: "बाबा सिद्धेश्वर नाथ मंदिर — फ़ोटो", en: "Baba Siddheshwar Nath temple — photo" },
     "m2t": { hi: "मंदिर परिसर, बराबर पहाड़", en: "Temple premises, Barabar Hills" },
