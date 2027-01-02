@@ -410,3 +410,10 @@ html[lang="en"] .nav a{padding:4px 3px}
   opacity:0;transform:translateY(5px);transition:opacity .15s,transform .15s;pointer-events:none}
 .player:hover .player-hint,.player:focus-within .player-hint{opacity:1;transform:translateY(0)}
 @media (max-width:600px){ .player-hint{font-size:11px;right:8px;top:-30px} }
+
+/* video embeds with credit captions */
+.vids{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:12px 0 0}
+.vid{margin:0;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:var(--shadow)}
+.vid iframe{display:block;width:100%;aspect-ratio:16/9;border:0}
+.vid figcaption{padding:8px 12px;font-size:12.5px;color:var(--muted);font-weight:600}
+@media (max-width:760px){ .vids{grid-template-columns:1fr} }
