@@ -1168,7 +1168,17 @@
       { id: "S9d9w5VQMMQ", hi: "बाबा सिद्धनाथ की महिमा", en: "Baba Siddhnath ki Mahima" },
       { id: "9WaMSgw8UyE", hi: "बाबा सिद्धेश्वर नाथ की कृपा", en: "Baba Sidheshwar Nath ki Kripa" }
     ];
-    var idx = 0, player = null, ready = false;
+    var K_ON = "bsm-bhajan-on", K_IDX = "bsm-bhajan-idx", K_TIME = "bsm-bhajan-time";
+    function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+    function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+
+    var idx = 0;
+    var savedIdx = parseInt(lsGet(K_IDX) || "0", 10);
+    if (savedIdx >= 0 && savedIdx < songs.length) idx = savedIdx;
+    var wantPlay = lsGet(K_ON) === "1";
+    var startAt = parseFloat(lsGet(K_TIME) || "0") || 0;
+
+    var player = null, ready = false, pendingUnmute = false;
     var nowEl = document.getElementById("bhajanNow");
     var playIco = document.getElementById("bhajanPlayIco");
     var muteIco = document.getElementById("bhajanMuteIco");
@@ -1179,22 +1189,62 @@
     function setNow() { if (nowEl) nowEl.textContent = songs[idx][lang] || songs[idx].hi; }
     function refreshIcons() {
       if (!player || !ready) return;
-      var st = player.getPlayerState(); if (playIco) playIco.textContent = (st === 1 || st === 3) ? "❚❚" : "▶";
+      var st = player.getPlayerState();
+      if (playIco) playIco.textContent = (st === 1 || st === 3) ? "❚❚" : "▶";
       if (muteIco) muteIco.textContent = player.isMuted() ? "🔇" : "🔊";
+    }
+    function saveTime() {
+      if (!player || !ready) return;
+      try { lsSet(K_TIME, String(Math.floor(player.getCurrentTime() || 0))); } catch (e) {}
     }
     function nextSong() {
       idx = (idx + 1) % songs.length;
+      lsSet(K_IDX, String(idx));
+      lsSet(K_TIME, "0");
       setNow();
       if (player && ready) { player.loadVideoById(songs[idx].id); player.playVideo(); }
+    }
+    /* if the browser blocks sound autoplay, play muted and unmute on the first tap */
+    function unlockOnGesture() {
+      var evs = ["click", "touchstart", "keydown"];
+      function go() {
+        evs.forEach(function (n) { document.removeEventListener(n, go, true); });
+        if (!player || !ready) return;
+        if (pendingUnmute) { pendingUnmute = false; try { player.unMute(); player.playVideo(); } catch (e) {} }
+        refreshIcons();
+      }
+      evs.forEach(function (n) { document.addEventListener(n, go, true); });
+    }
+    function tryResume() {
+      if (!wantPlay || !ready) return;
+      try {
+        if (startAt > 1) player.seekTo(startAt, true);
+        player.playVideo();
+      } catch (e) {}
+      setTimeout(function () {
+        if (!ready) return;
+        var st = player.getPlayerState();
+        if (st !== 1 && st !== 3) {
+          pendingUnmute = true;
+          try { player.mute(); player.playVideo(); } catch (e) {}
+          unlockOnGesture();
+        }
+        refreshIcons();
+      }, 900);
     }
     function createPlayer() {
       if (player) return;
       player = new YT.Player("bhajanYt", {
-        height: "120", width: "200", videoId: songs[0].id,
+        height: "120", width: "200", videoId: songs[idx].id,
         playerVars: { autoplay: 0, controls: 0, disablekb: 1, playsinline: 1, rel: 0, modestbranding: 1 },
         events: {
-          onReady: function () { ready = true; setNow(); refreshIcons(); try { player.playVideo(); } catch (e) {} },
-          onStateChange: function (e) { if (e.data === 0) nextSong(); refreshIcons(); }
+          onReady: function () { ready = true; setNow(); refreshIcons(); tryResume(); },
+          onStateChange: function (e) {
+            if (e.data === 1) lsSet(K_ON, "1");
+            else if (e.data === 2) { lsSet(K_ON, "0"); saveTime(); }
+            else if (e.data === 0) { lsSet(K_ON, "1"); nextSong(); }
+            refreshIcons();
+          }
         }
       });
     }
@@ -1207,7 +1257,10 @@
     }
     if (playBtn) playBtn.addEventListener("click", function () {
       if (!ready) return;
-      if (player.getPlayerState() === 1) player.pauseVideo(); else player.playVideo();
+      var st = player.getPlayerState();
+      if (st === 1) { player.pauseVideo(); lsSet(K_ON, "0"); saveTime(); }
+      else { lsSet(K_ON, "1"); player.playVideo(); }
+      setTimeout(refreshIcons, 200);
     });
     if (muteBtn) muteBtn.addEventListener("click", function () {
       if (!ready) return;
@@ -1217,6 +1270,8 @@
     if (nextBtn) nextBtn.addEventListener("click", nextSong);
     var lb = document.getElementById("langBtn");
     if (lb) lb.addEventListener("click", function () { setNow(); });
+    window.addEventListener("beforeunload", saveTime);
+    setInterval(function () { if (ready && player.getPlayerState() === 1) saveTime(); }, 5000);
   })();
 
   apply(lang);
