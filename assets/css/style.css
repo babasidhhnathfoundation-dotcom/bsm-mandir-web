@@ -438,3 +438,10 @@ html[lang="en"] .nav a{padding:4px 3px}
 /* app promo card variant */
 .app-card{background:linear-gradient(120deg,#0f4c3a,#1e7a46 60%,#2f9e5f)}
 .app-card .yt-play{color:#1e7a46}
+
+/* player: scrolling bhajan lyrics in the empty middle space */
+.player-lyrics{flex:1 1 180px;min-width:0;overflow:hidden;height:22px;display:flex;align-items:center;margin:0 6px}
+.lyric-track{display:inline-block;white-space:nowrap;font-size:13px;font-weight:700;color:#8a4a12;
+  animation:lyricScroll 24s linear infinite;will-change:transform}
+@keyframes lyricScroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+@media (max-width:860px){ .player-lyrics{display:none} }

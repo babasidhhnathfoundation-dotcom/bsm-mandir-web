@@ -1197,8 +1197,12 @@
     var box = document.getElementById("bhajanYt");
     if (!box) return;
     var songs = [
-      { id: "S9d9w5VQMMQ", hi: "बाबा सिद्धनाथ की महिमा", en: "Baba Siddhnath ki Mahima" },
-      { id: "9WaMSgw8UyE", hi: "बाबा सिद्धेश्वर नाथ की कृपा", en: "Baba Sidheshwar Nath ki Kripa" }
+      { id: "S9d9w5VQMMQ", hi: "बाबा सिद्धनाथ की महिमा", en: "Baba Siddhnath ki Mahima",
+        lyrHi: "जय बाबा सिद्धनाथ · हर हर महादेव · ॐ नमः शिवाय · बराबर पहाड़ के सिद्धेश्वर नाथ · जय बाबा सिद्धनाथ",
+        lyrEn: "Jai Baba Siddhnath · Har Har Mahadev · Om Namah Shivay · Siddheshwar Nath of Barabar Hills · Jai Baba Siddhnath" },
+      { id: "9WaMSgw8UyE", hi: "बाबा सिद्धेश्वर नाथ की कृपा", en: "Baba Sidheshwar Nath ki Kripa",
+        lyrHi: "बाबा सिद्धेश्वर नाथ की कृपा · जय बाबा सिद्धनाथ · ॐ नमः शिवाय · हर हर महादेव · बाबा सिद्धेश्वर नाथ की कृपा",
+        lyrEn: "Baba Sidheshwar Nath ki Kripa · Jai Baba Siddhnath · Om Namah Shivay · Har Har Mahadev · Baba Sidheshwar Nath ki Kripa" }
     ];
     var K_ON = "bsm-bhajan-on", K_IDX = "bsm-bhajan-idx", K_TIME = "bsm-bhajan-time";
     function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
@@ -1218,7 +1222,17 @@
     var muteBtn = document.getElementById("bhajanMute");
     var nextBtn = document.getElementById("bhajanNext");
 
-    function setNow() { if (nowEl) nowEl.textContent = songs[idx][lang] || songs[idx].hi; }
+    function setNow() {
+      if (nowEl) nowEl.textContent = songs[idx][lang] || songs[idx].hi;
+      var ly = document.getElementById("bhajanLyrics");
+      if (ly) {
+        var txt = lang === "en" ? (songs[idx].lyrEn || songs[idx].lyrHi) : songs[idx].lyrHi;
+        ly.textContent = txt + "   ·   " + txt;
+        ly.style.animation = "none";
+        void ly.offsetWidth;
+        ly.style.animation = "";
+      }
+    }
     function refreshIcons() {
       if (!player || !ready) return;
       var st = player.getPlayerState();
