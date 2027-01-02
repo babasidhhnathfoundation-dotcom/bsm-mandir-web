@@ -144,6 +144,69 @@
     "dash.errForbidden": { hi: "इस श्रेणी को यह डेटा देखने की अनुमति नहीं है।", en: "This category is not allowed to view this data." },
     "dash.errNet": { hi: "डेटा लोड नहीं हो पाया — दोबारा कोशिश करें।", en: "Could not load data — please try again." },
 
+    "edit.title": { hi: "डेटा संपादन", en: "Data editing" },
+    "edit.sub": { hi: "परियोजनाएँ · स्टाफ · लेखा — बदलाव डेटाबेस में जाता है।", en: "Projects · Staff · Ledger — changes go to the database." },
+    "edit.projects": { hi: "परियोजनाएँ", en: "Projects" },
+    "edit.staff": { hi: "स्टाफ", en: "Staff" },
+    "edit.lekha": { hi: "लेखा", en: "Ledger" },
+    "edit.add": { hi: "नया जोड़ें", en: "Add new" },
+    "edit.save": { hi: "सेव करें", en: "Save" },
+    "edit.change": { hi: "बदलें", en: "Edit" },
+    "edit.empty": { hi: "कोई प्रविष्टि नहीं।", en: "No entries." },
+    "edit.saved": { hi: "सेव हो गया — बदलाव तुरंत लागू।", en: "Saved — change applied immediately." },
+    "edit.pending": { hi: "मंज़ूरी के लिए भेजा गया — एडमिन मंज़ूर करेगा तब लागू होगा।", en: "Sent for approval — it applies when the admin approves." },
+    "edit.added": { hi: "जोड़ दिया गया।", en: "Added." },
+    "edit.fName": { hi: "नाम", en: "Name" },
+    "edit.fSpent": { hi: "खर्च (₹)", en: "Spent (₹)" },
+    "edit.fTarget": { hi: "लक्ष्य (₹)", en: "Target (₹)" },
+    "edit.fStatus": { hi: "स्थिति", en: "Status" },
+    "edit.fDept": { hi: "विभाग", en: "Department" },
+    "edit.fSalary": { hi: "वेतन (₹)", en: "Salary (₹)" },
+    "edit.fMonth": { hi: "माह", en: "Month" },
+    "edit.fIncome": { hi: "दान (₹)", en: "Income (₹)" },
+    "edit.fExpense": { hi: "खर्च (₹)", en: "Expense (₹)" },
+
+    "req.title": { hi: "मंज़ूरी का इंतज़ार", en: "Waiting for approval" },
+    "req.empty": { hi: "कोई बदलाव मंज़ूरी का इंतज़ार नहीं कर रहा।", en: "No change is waiting for approval." },
+    "req.approve": { hi: "मंज़ूर करें", en: "Approve" },
+    "req.reject": { hi: "अस्वीकार", en: "Reject" },
+    "req.approved": { hi: "मंज़ूर हो गया — बदलाव लागू।", en: "Approved — change applied." },
+    "req.rejected": { hi: "अस्वीकार कर दिया गया।", en: "Rejected." },
+    "req.wait": { hi: "एडमिन की मंज़ूरी का इंतज़ार", en: "Waiting for admin approval" },
+
+    "pend.title": { hi: "सत्यापन लंबित दान", en: "Donations pending verification" },
+    "pend.empty": { hi: "कोई लंबित दान नहीं।", en: "No pending donations." },
+    "pend.approve": { hi: "स्वीकार करें", en: "Approve" },
+    "pend.done": { hi: "दान स्वीकार हो गया।", en: "Donation approved." },
+
+    "sal.title": { hi: "माह-वार वेतन भुगतान", en: "Month-wise salary payment" },
+    "sal.paid": { hi: "भुगतान हुआ", en: "Paid" },
+    "sal.due": { hi: "बाकी", en: "Due" },
+    "sal.markPaid": { hi: "भुगतान हुआ मार्क करें", en: "Mark paid" },
+    "sal.markDue": { hi: "बाकी मार्क करें", en: "Mark due" },
+
+    "room.title": { hi: "कमरे", en: "Rooms" },
+    "room.free": { hi: "खाली", en: "Free" },
+    "room.occupied": { hi: "भरा", en: "Occupied" },
+    "room.release": { hi: "खाली करें", en: "Release" },
+    "room.released": { hi: "कमरा खाली कर दिया।", en: "Room released." },
+
+    "ann.title": { hi: "घोषणा भेजें", en: "Send announcement" },
+    "ann.name": { hi: "नाम", en: "Name" },
+    "ann.amount": { hi: "राशि (₹, वैकल्पिक)", en: "Amount (₹, optional)" },
+    "ann.text": { hi: "संदेश (वैकल्पिक)", en: "Message (optional)" },
+    "ann.btn": { hi: "कतार में डालें", en: "Add to queue" },
+    "ann.done": { hi: "घोषणा कतार में डाल दी गई।", en: "Announcement queued." },
+    "ann.err": { hi: "नाम कम से कम 2 अक्षर का लिखें।", en: "Enter a name of at least 2 letters." },
+
+    "cam.title": { hi: "सुरक्षा कैमरा लाइव फ़ीड", en: "Security camera live feed" },
+    "cam.sub": { hi: "हर फ़्रेम AI (YOLOv8) से फ़िल्टर होता है — खतरा दिखते ही अलर्ट।", en: "Every frame is filtered by AI (YOLOv8) — an alert the moment a threat appears." },
+    "cam.noStream": { hi: "लाइव फ़ीड URL सेट नहीं है", en: "Live feed URL is not set" },
+    "cam.noAi": { hi: "AI सेवा (YOLOv8) सेट नहीं है", en: "AI service (YOLOv8) is not set" },
+    "cam.scanning": { hi: "AI जाँच जारी…", en: "AI scanning…" },
+    "cam.alerts": { hi: "हाल के अलर्ट", en: "Recent alerts" },
+    "cam.noAlerts": { hi: "अभी कोई अलर्ट नहीं।", en: "No alerts yet." },
+
     "gallery.kicker": { hi: "गैलरी", en: "Gallery" },
     "gallery.h2": { hi: "मंदिर की झलक", en: "Glimpses of the temple" },
     "g1": { hi: "मंदिर परिसर, बराबर पहाड़", en: "Temple premises, Barabar Hills" },
@@ -382,7 +445,9 @@
     loginPanel.hidden = false;
     loginForm.hidden = true;
     loginWho.textContent = (lang === 'hi' ? 'श्रेणी: ' : 'Category: ') + label;
-    loadDashboard();
+    setupRoleUi(role);
+    if (role === 'security') { if (dashBox) dashBox.hidden = true; }
+    else loadDashboard();
   }
 
   function resetLoginView() {
@@ -390,6 +455,9 @@
     if (loginForm) loginForm.hidden = false;
     if (loginMsg) loginMsg.textContent = '';
     if (dashBox) dashBox.hidden = true;
+    ['editBox', 'reqBox', 'pendBox', 'salBox', 'roomBox', 'annBox', 'camBox'].forEach(function (id) {
+      var n = document.getElementById(id); if (n) n.hidden = true;
+    });
   }
 
   if (loginForm) {
@@ -551,6 +619,330 @@
 
   var dashRetry = document.getElementById('dashRetry');
   if (dashRetry) dashRetry.addEventListener('click', loadDashboard);
+
+  /* ---------- role-based panels (admin / accountant / prabandhak / security) ---------- */
+  var editBox = document.getElementById('editBox');
+  var reqBox = document.getElementById('reqBox');
+  var pendBox = document.getElementById('pendBox');
+  var salBox = document.getElementById('salBox');
+  var roomBox = document.getElementById('roomBox');
+  var annBox = document.getElementById('annBox');
+  var camBox = document.getElementById('camBox');
+
+  /* सुरक्षा कैमरा — स्ट्रीम और YOLOv8 सेवा (अभी ऐप में भी खाली हैं) */
+  var SECURITY_STREAM_URL = '';
+  var SECURITY_API_BASE = '';
+
+  function authToken() { try { return sessionStorage.getItem('bsm_token') || ''; } catch (e) { return ''; } }
+  function currentRole() { try { return sessionStorage.getItem('bsm_role') || ''; } catch (e) { return ''; } }
+
+  function api(path, opts) {
+    var o = opts || {};
+    o.headers = Object.assign({ 'Content-Type': 'application/json', Authorization: 'Bearer ' + authToken() }, o.headers || {});
+    return fetch(API_BASE + path, o).then(function (r) {
+      var ct = r.headers.get('content-type') || '';
+      var body = ct.indexOf('json') >= 0 ? r.json() : Promise.resolve({});
+      return body.then(function (d) { return { ok: r.ok, status: r.status, data: d || {} }; });
+    });
+  }
+
+  function msgBox(id, key) { var n = document.getElementById(id); if (n) n.textContent = key ? t(key) : ''; }
+
+  var EDIT_FIELDS = {
+    projects: [['name', 'text'], ['spent', 'int'], ['target', 'int'], ['status', 'text']],
+    staff: [['name', 'text'], ['dept', 'text'], ['salary', 'int']],
+    lekha: [['month', 'text'], ['income', 'int'], ['expense', 'int'], ['status', 'text']]
+  };
+  var FIELD_LABEL = {
+    name: 'edit.fName', spent: 'edit.fSpent', target: 'edit.fTarget', status: 'edit.fStatus',
+    dept: 'edit.fDept', salary: 'edit.fSalary', month: 'edit.fMonth', income: 'edit.fIncome', expense: 'edit.fExpense'
+  };
+  var editEntity = 'projects';
+
+  function loadEditList(keepMsg) {
+    var list = document.getElementById('editList');
+    if (!list) return;
+    list.textContent = '';
+    var form = document.getElementById('editForm');
+    if (form) form.hidden = true;
+    if (!keepMsg) msgBox('editMsg', '');
+    api('/api/admin/' + editEntity).then(function (r) {
+      if (!r.ok) throw new Error(r.status === 403 ? 'forbidden' : 'net');
+      var rows = r.data[editEntity] || [];
+      if (!rows.length) { list.appendChild(el('p', 'pay-sub', t('edit.empty'))); return; }
+      rows.forEach(function (row) { list.appendChild(editRow(row)); });
+    }).catch(function (e) { msgBox('editMsg', e.message === 'forbidden' ? 'dash.errForbidden' : 'dash.errNet'); });
+  }
+
+  function editRow(row) {
+    var d = el('div', 'edit-row');
+    var txt = el('span');
+    EDIT_FIELDS[editEntity].forEach(function (f) {
+      txt.appendChild(el('b', null, t(FIELD_LABEL[f[0]]) + ': '));
+      txt.appendChild(document.createTextNode(String(row[f[0]] == null ? '' : row[f[0]]) + '   '));
+    });
+    d.appendChild(txt);
+    var b = el('button', 'btn small', t('edit.change'));
+    b.type = 'button';
+    b.addEventListener('click', function () { openEditForm(row); });
+    d.appendChild(b);
+    return d;
+  }
+
+  function openEditForm(row) {
+    var form = document.getElementById('editForm');
+    form.textContent = '';
+    form.hidden = false;
+    EDIT_FIELDS[editEntity].forEach(function (f) {
+      var wrap = el('div', 'pay-field');
+      wrap.appendChild(el('label', null, t(FIELD_LABEL[f[0]])));
+      var inp = document.createElement('input');
+      inp.type = f[1] === 'int' ? 'number' : 'text';
+      inp.name = f[0];
+      inp.value = row ? (row[f[0]] == null ? '' : row[f[0]]) : '';
+      if (f[1] === 'int') inp.min = '0';
+      wrap.appendChild(inp);
+      form.appendChild(wrap);
+    });
+    var save = el('button', 'btn primary', t('edit.save'));
+    save.type = 'submit';
+    form.appendChild(save);
+    form.onsubmit = function (ev) {
+      ev.preventDefault();
+      var body = {};
+      EDIT_FIELDS[editEntity].forEach(function (f) {
+        var v = form.elements[f[0]].value;
+        body[f[0]] = f[1] === 'int' ? Number(v) : v.trim();
+      });
+      var req = row
+        ? api('/api/admin/' + editEntity + '/' + row.id, { method: 'PATCH', body: JSON.stringify(body) })
+        : api('/api/admin/' + editEntity, { method: 'POST', body: JSON.stringify(body) });
+      req.then(function (r) {
+        if (!r.ok) throw new Error(r.status === 403 ? 'forbidden' : 'net');
+        if (r.data.applied) msgBox('editMsg', 'edit.saved');
+        else if (r.data.pending) msgBox('editMsg', 'edit.pending');
+        else if (r.data.added) msgBox('editMsg', 'edit.added');
+        loadEditList(true);
+        loadRequests();
+      }).catch(function (e) { msgBox('editMsg', e.message === 'forbidden' ? 'dash.errForbidden' : 'dash.errNet'); });
+    };
+  }
+
+  function loadRequests() {
+    var box = document.getElementById('reqList');
+    if (!box) return;
+    box.textContent = '';
+    api('/api/admin/requests').then(function (r) {
+      if (!r.ok) throw new Error('net');
+      var list = r.data.requests || [];
+      if (!list.length) { box.appendChild(el('p', 'pay-sub', t('req.empty'))); return; }
+      var isAdmin = currentRole() === 'admin';
+      list.forEach(function (q) {
+        var d = el('div', 'edit-row');
+        var txt = el('span');
+        txt.appendChild(el('b', null, (q.entity || '') + ' #' + q.entity_id));
+        var ch = q.changes || {};
+        txt.appendChild(document.createTextNode(' — ' + Object.keys(ch).map(function (k) { return k + ': ' + ch[k]; }).join(', ') + ' · ' + (q.requested_role || '')));
+        d.appendChild(txt);
+        if (isAdmin) {
+          var ok = el('button', 'btn small', t('req.approve')); ok.type = 'button';
+          ok.addEventListener('click', function () { decideRequest(q.id, true); });
+          var no = el('button', 'btn small', t('req.reject')); no.type = 'button';
+          no.addEventListener('click', function () { decideRequest(q.id, false); });
+          d.appendChild(ok); d.appendChild(no);
+        } else {
+          d.appendChild(el('span', 'pay-sub', t('req.wait')));
+        }
+        box.appendChild(d);
+      });
+    }).catch(function () { msgBox('reqMsg', 'dash.errNet'); });
+  }
+
+  function decideRequest(id, approve) {
+    api('/api/admin/requests/' + id + (approve ? '/approve' : '/reject'), { method: 'POST', body: '{}' })
+      .then(function (r) {
+        if (!r.ok) throw new Error('net');
+        msgBox('reqMsg', approve ? 'req.approved' : 'req.rejected');
+        loadRequests();
+        loadEditList(true);
+      }).catch(function () { msgBox('reqMsg', 'dash.errNet'); });
+  }
+
+  function loadPending() {
+    var box = document.getElementById('pendList');
+    if (!box) return;
+    box.textContent = '';
+    api('/api/donations?status=pending_verification&limit=20').then(function (r) {
+      if (!r.ok) throw new Error('net');
+      var rows = r.data.donations || [];
+      if (!rows.length) { box.appendChild(el('p', 'pay-sub', t('pend.empty'))); return; }
+      rows.forEach(function (d) {
+        var row = el('div', 'edit-row');
+        row.appendChild(el('span', null, (d.name || '-') + ' · ' + (d.category || '') + ' · ' + money(d.amount) + ' · ' + (d.utr || '') + ' · ' + dayText(d.created_at)));
+        var b = el('button', 'btn small', t('pend.approve')); b.type = 'button';
+        b.addEventListener('click', function () {
+          api('/api/donations/' + d.id + '/approve', { method: 'POST', body: '{}' }).then(function (x) {
+            if (!x.ok) throw new Error('net');
+            msgBox('pendMsg', 'pend.done'); loadPending();
+          }).catch(function () { msgBox('pendMsg', 'dash.errNet'); });
+        });
+        row.appendChild(b);
+        box.appendChild(row);
+      });
+    }).catch(function () { msgBox('pendMsg', 'dash.errNet'); });
+  }
+
+  function loadSalary() {
+    var box = document.getElementById('salList');
+    if (!box) return;
+    box.textContent = '';
+    api('/api/admin/salary').then(function (r) {
+      if (!r.ok) throw new Error('net');
+      (r.data.months || []).forEach(function (m) {
+        var row = el('div', 'edit-row');
+        row.appendChild(el('span', null, m.month + ' — ' + (m.paid ? t('sal.paid') : t('sal.due'))));
+        var b = el('button', 'btn small', m.paid ? t('sal.markDue') : t('sal.markPaid')); b.type = 'button';
+        b.addEventListener('click', function () {
+          api('/api/admin/salary/' + m.month, { method: 'POST', body: JSON.stringify({ paid: !m.paid }) })
+            .then(function (x) { if (!x.ok) throw new Error('net'); loadSalary(); })
+            .catch(function () { msgBox('salMsg', 'dash.errNet'); });
+        });
+        row.appendChild(b);
+        box.appendChild(row);
+      });
+    }).catch(function () { msgBox('salMsg', 'dash.errNet'); });
+  }
+
+  function loadRooms() {
+    var box = document.getElementById('roomList');
+    if (!box) return;
+    box.textContent = '';
+    api('/api/rooms').then(function (r) {
+      if (!r.ok) throw new Error('net');
+      (r.data.rooms || []).forEach(function (rm) {
+        var row = el('div', 'edit-row');
+        row.appendChild(el('span', null, (rm.name || ('#' + rm.id)) + ' — ' + (rm.available ? t('room.free') : t('room.occupied'))));
+        if (!rm.available) {
+          var b = el('button', 'btn small', t('room.release')); b.type = 'button';
+          b.addEventListener('click', function () {
+            api('/api/rooms/' + rm.id + '/release', { method: 'POST', body: '{}' })
+              .then(function (x) { if (!x.ok) throw new Error('net'); msgBox('roomMsg', 'room.released'); loadRooms(); })
+              .catch(function () { msgBox('roomMsg', 'dash.errNet'); });
+          });
+          row.appendChild(b);
+        }
+        box.appendChild(row);
+      });
+    }).catch(function () { msgBox('roomMsg', 'dash.errNet'); });
+  }
+
+  var annForm = document.getElementById('annForm');
+  if (annForm) annForm.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var name = document.getElementById('annName').value.trim();
+    var amount = document.getElementById('annAmount').value;
+    var text = document.getElementById('annText').value.trim();
+    if (name.length < 2) { msgBox('annMsg', 'ann.err'); return; }
+    var body = { name: name };
+    if (amount) body.amount = Number(amount);
+    if (text) body.text = text;
+    api('/api/announcements', { method: 'POST', body: JSON.stringify(body) }).then(function (r) {
+      if (!r.ok) throw new Error('net');
+      msgBox('annMsg', 'ann.done');
+      annForm.reset();
+    }).catch(function () { msgBox('annMsg', 'dash.errNet'); });
+  });
+
+  /* ---------- security camera view ---------- */
+  var CAMS = [
+    { id: '01', name: 'सिंह द्वार', sub: 'मुख्य प्रवेश' },
+    { id: '02', name: 'गर्भगृह द्वार', sub: 'आंतरिक परिसर' },
+    { id: '03', name: 'दान पेटिका क्षेत्र', sub: 'दान कक्ष' },
+    { id: '04', name: 'धर्मशाला कॉरिडोर', sub: 'धर्मशाला' },
+    { id: '05', name: 'अन्नदान रसोई', sub: 'रसोई क्षेत्र' },
+    { id: '07', name: 'मगध द्वार', sub: 'परिसर बाहर मार्ग' }
+  ];
+  var aiTimer = null;
+
+  function loadSecurityView() {
+    var grid = document.getElementById('camGrid');
+    if (!grid) return;
+    grid.textContent = '';
+    CAMS.forEach(function (c) {
+      var tile = el('div', 'cam-tile');
+      tile.appendChild(el('h4', null, c.name));
+      tile.appendChild(el('div', 'cam-sub', c.sub + ' · CAM ' + c.id));
+      var feed = el('div', 'cam-feed', SECURITY_STREAM_URL ? '…' : t('cam.noStream'));
+      tile.appendChild(feed);
+      var ai = el('div', 'cam-ai', SECURITY_API_BASE ? t('cam.scanning') : t('cam.noAi'));
+      tile.appendChild(ai);
+      grid.appendChild(tile);
+    });
+
+    api('/api/alerts?limit=20').then(function (r) {
+      if (!r.ok) throw new Error('net');
+      var rows = r.data.alerts || [];
+      var box = document.getElementById('camAlerts');
+      box.textContent = '';
+      box.appendChild(el('h4', null, t('cam.alerts')));
+      if (!rows.length) { box.appendChild(el('p', 'pay-sub', t('cam.noAlerts'))); return; }
+      var ul = el('ul', 'dash-list');
+      rows.forEach(function (a) {
+        var li = el('li');
+        li.appendChild(el('b', null, (a.cam || '') + ' — ' + (a.label || '')));
+        li.appendChild(document.createTextNode(' · ' + (a.confidence || '') + '% · ' + dayText(a.created_at)));
+        ul.appendChild(li);
+      });
+      box.appendChild(ul);
+    }).catch(function () { msgBox('camMsg', 'dash.errNet'); });
+
+    if (SECURITY_API_BASE && !aiTimer) {
+      aiTimer = setInterval(function () {
+        var c = CAMS[Math.floor(Math.random() * CAMS.length)];
+        fetch(SECURITY_API_BASE + '/detect', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ cam: c.id })
+        }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+          if (d && d.event) msgBox('camMsg', '');
+        }).catch(function () {});
+      }, 8000);
+    }
+  }
+
+  function setupRoleUi(role) {
+    var isEditor = role === 'admin' || role === 'accountant';
+    var isAdmin = role === 'admin';
+    if (editBox) editBox.hidden = !isEditor;
+    if (reqBox) reqBox.hidden = !isEditor;
+    if (pendBox) pendBox.hidden = !isEditor;
+    if (salBox) salBox.hidden = !isEditor;
+    if (roomBox) roomBox.hidden = !isEditor;
+    if (annBox) annBox.hidden = !isEditor;
+    if (camBox) camBox.hidden = role !== 'security';
+    if (dashBox) dashBox.hidden = role === 'security';
+    if (isEditor) {
+      document.querySelectorAll('#editTabs .chip').forEach(function (b) {
+        b.classList.toggle('active', b.getAttribute('data-entity') === editEntity);
+      });
+      loadEditList();
+      loadRequests();
+      loadPending();
+      loadSalary();
+      loadRooms();
+    }
+    if (role === 'security') loadSecurityView();
+    if (!isAdmin && reqBox) { /* accountant sees the list read-only */ }
+  }
+
+  document.querySelectorAll('#editTabs .chip').forEach(function (b) {
+    b.addEventListener('click', function () {
+      editEntity = b.getAttribute('data-entity');
+      document.querySelectorAll('#editTabs .chip').forEach(function (x) { x.classList.toggle('active', x === b); });
+      loadEditList();
+    });
+  });
+  var editAdd = document.getElementById('editAdd');
+  if (editAdd) editAdd.addEventListener('click', function () { openEditForm(null); });
 
   /* ---------- active nav link ---------- */
   (function () {

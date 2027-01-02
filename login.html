@@ -133,6 +133,72 @@
         <div id="dashDonations"></div>
         <button class="btn small" id="dashRetry" type="button" data-i18n="dash.retry">दोबारा कोशिश करें</button>
       </div>
+
+      <div class="pay-box" id="editBox" hidden>
+        <h3 data-i18n="edit.title">डेटा संपादन</h3>
+        <p class="pay-sub" data-i18n="edit.sub">परियोजनाएँ · स्टाफ · लेखा — बदलाव डेटाबेस में जाता है।</p>
+        <div class="chips" id="editTabs">
+          <button type="button" class="chip" data-entity="projects" data-i18n="edit.projects">परियोजनाएँ</button>
+          <button type="button" class="chip" data-entity="staff" data-i18n="edit.staff">स्टाफ</button>
+          <button type="button" class="chip" data-entity="lekha" data-i18n="edit.lekha">लेखा</button>
+        </div>
+        <p class="pay-msg" id="editMsg" role="status"></p>
+        <div id="editList"></div>
+        <form id="editForm" class="pay-form" hidden></form>
+        <button class="btn small" id="editAdd" type="button" data-i18n="edit.add">नया जोड़ें</button>
+      </div>
+
+      <div class="pay-box" id="reqBox" hidden>
+        <h3 data-i18n="req.title">मंज़ूरी का इंतज़ार</h3>
+        <p class="pay-msg" id="reqMsg" role="status"></p>
+        <div id="reqList"></div>
+      </div>
+
+      <div class="pay-box" id="pendBox" hidden>
+        <h3 data-i18n="pend.title">सत्यापन लंबित दान</h3>
+        <p class="pay-msg" id="pendMsg" role="status"></p>
+        <div id="pendList"></div>
+      </div>
+
+      <div class="pay-box" id="salBox" hidden>
+        <h3 data-i18n="sal.title">माह-वार वेतन भुगतान</h3>
+        <p class="pay-msg" id="salMsg" role="status"></p>
+        <div id="salList"></div>
+      </div>
+
+      <div class="pay-box" id="roomBox" hidden>
+        <h3 data-i18n="room.title">कमरे</h3>
+        <p class="pay-msg" id="roomMsg" role="status"></p>
+        <div id="roomList"></div>
+      </div>
+
+      <div class="pay-box" id="annBox" hidden>
+        <h3 data-i18n="ann.title">घोषणा भेजें</h3>
+        <form id="annForm" class="pay-form" novalidate>
+          <div class="pay-field">
+            <label for="annName" data-i18n="ann.name">नाम</label>
+            <input id="annName" type="text" maxlength="80" required>
+          </div>
+          <div class="pay-field">
+            <label for="annAmount" data-i18n="ann.amount">राशि (₹, वैकल्पिक)</label>
+            <input id="annAmount" type="number" min="0" step="1">
+          </div>
+          <div class="pay-field">
+            <label for="annText" data-i18n="ann.text">संदेश (वैकल्पिक)</label>
+            <input id="annText" type="text" maxlength="400">
+          </div>
+          <button class="btn primary" id="annBtn" type="submit" data-i18n="ann.btn">कतार में डालें</button>
+        </form>
+        <p class="pay-msg" id="annMsg" role="status"></p>
+      </div>
+
+      <div class="pay-box" id="camBox" hidden>
+        <h3 data-i18n="cam.title">सुरक्षा कैमरा लाइव फ़ीड</h3>
+        <p class="pay-sub" data-i18n="cam.sub">हर फ़्रेम AI (YOLOv8) से फ़िल्टर होता है — खतरा दिखते ही अलर्ट।</p>
+        <p class="pay-msg" id="camMsg" role="status"></p>
+        <div class="cam-grid" id="camGrid"></div>
+        <div id="camAlerts"></div>
+      </div>
     </div>
   </section>
 
