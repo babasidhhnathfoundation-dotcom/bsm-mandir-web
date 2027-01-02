@@ -105,6 +105,25 @@
     "pay.errVerify": { hi: "भुगतान की पुष्टि नहीं हो सकी — कृपया संपर्क करें।", en: "Payment could not be verified — please contact us." },
     "pay.errPay": { hi: "भुगतान पूरा नहीं हुआ — कृपया दोबारा कोशिश करें।", en: "Payment did not complete — please try again." },
 
+    "q.kicker": { hi: "वेबसाइट के पन्ने", en: "Site pages" },
+    "q.h2": { hi: "कहाँ जाना है?", en: "Where would you like to go?" },
+    "fd.loginNote": { hi: "फाउंडेशन कर्मचारी हैं? फाउंडेशन लॉगिन पर जाएँ।", en: "Foundation staff? Go to the foundation login." },
+
+    "login.kicker": { hi: "फाउंडेशन लॉगिन", en: "Foundation login" },
+    "login.h2": { hi: "फाउंडेशन लॉगिन", en: "Foundation login" },
+    "login.lead": { hi: "अपनी श्रेणी चुनें और फाउंडेशन के बैकएंड में सेट किया गया PIN डालें।", en: "Pick your category and enter the PIN set in the foundation backend." },
+    "login.role": { hi: "उपयोगकर्ता श्रेणी", en: "User category" },
+    "login.roleAdmin": { hi: "एडमिन", en: "Admin" },
+    "login.roleExec": { hi: "एग्ज़ीक्यूटिव", en: "Executive" },
+    "login.pin": { hi: "PIN", en: "PIN" },
+    "login.btn": { hi: "लॉगिन करें", en: "Log in" },
+    "login.loading": { hi: "लॉगिन हो रहा है…", en: "Logging in…" },
+    "login.welcome": { hi: "लॉगिन सफल", en: "Logged in" },
+    "login.logout": { hi: "लॉगआउट", en: "Log out" },
+    "login.errPin": { hi: "PIN गलत है — दोबारा कोशिश करें।", en: "Wrong PIN — please try again." },
+    "login.errShort": { hi: "PIN कम से कम 4 अंकों का होना चाहिए।", en: "PIN must be at least 4 digits." },
+    "login.errNet": { hi: "सर्वर से संपर्क नहीं हो पाया — दोबारा कोशिश करें।", en: "Could not reach the server — please try again." },
+
     "gallery.kicker": { hi: "गैलरी", en: "Gallery" },
     "gallery.h2": { hi: "मंदिर की झलक", en: "Glimpses of the temple" },
     "g1": { hi: "मंदिर परिसर, बराबर पहाड़", en: "Temple premises, Barabar Hills" },
@@ -196,9 +215,9 @@
       var entry = T[key];
       if (entry && entry[l]) el.textContent = entry[l];
     });
-    document.title = l === "hi"
-      ? "बाबा सिद्धनाथ मंदिर · बराबर पहाड़, मखदुमपुर, जहानाबाद"
-      : "Baba Siddhnath Mandir · Barabar Pahad, Makhdumpur, Jehanabad";
+    var th = document.body.getAttribute("data-title-hi");
+    var te = document.body.getAttribute("data-title-en");
+    if (th || te) document.title = (l === "hi" ? th : te) || document.title;
     var btn = document.getElementById("langBtn");
     if (btn) btn.textContent = l === "hi" ? "ENG" : "हिं";
     try { localStorage.setItem("bsm-lang", l); } catch (e) {}
@@ -222,7 +241,7 @@
   });
 
   var copyBtn = document.getElementById("copyUpi");
-  copyBtn.addEventListener("click", function () {
+  if (copyBtn) copyBtn.addEventListener("click", function () {
     var text = document.getElementById("upiId").textContent.trim();
     var done = function () {
       copyBtn.textContent = lang === "hi" ? "कॉपी हो गया" : "Copied";
@@ -323,6 +342,79 @@
       }).catch(function () { payBtn.disabled = false; payMessage('pay.errNet'); });
     });
   }
+
+  /* ---------- foundation login ---------- */
+  var loginForm = document.getElementById('loginForm');
+  var loginMsg = document.getElementById('loginMsg');
+  var loginPanel = document.getElementById('loginPanel');
+  var loginWho = document.getElementById('loginWho');
+
+  function loginMessage(key) {
+    var e = T[key];
+    loginMsg.textContent = e ? e[lang] : key;
+  }
+
+  function showLoggedIn(role) {
+    var roleKey = role === 'admin' ? 'login.roleAdmin' : 'login.roleExec';
+    var label = T[roleKey] ? T[roleKey][lang] : role;
+    loginPanel.hidden = false;
+    loginForm.hidden = true;
+    loginWho.textContent = (lang === 'hi' ? 'श्रेणी: ' : 'Category: ') + label;
+  }
+
+  function resetLoginView() {
+    if (loginPanel) loginPanel.hidden = true;
+    if (loginForm) loginForm.hidden = false;
+    if (loginMsg) loginMsg.textContent = '';
+  }
+
+  if (loginForm) {
+    var savedRole = null;
+    try { savedRole = sessionStorage.getItem('bsm_role'); } catch (e) {}
+    if (savedRole) showLoggedIn(savedRole);
+
+    loginForm.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var role = document.getElementById('loginRole').value;
+      var pin = document.getElementById('loginPin').value.trim();
+      if (pin.length < 4) { loginMessage('login.errShort'); return; }
+      var btn = document.getElementById('loginBtn');
+      btn.disabled = true;
+      loginMessage('login.loading');
+      fetch(API_BASE + '/api/auth/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ pin: pin, role: role })
+      }).then(function (r) {
+        if (r.status === 401) { throw new Error('pin'); }
+        if (!r.ok) throw new Error('net');
+        return r.json();
+      }).then(function (d) {
+        btn.disabled = false;
+        try { sessionStorage.setItem('bsm_token', d.token || ''); sessionStorage.setItem('bsm_role', role); } catch (e) {}
+        loginMsg.textContent = '';
+        document.getElementById('loginPin').value = '';
+        showLoggedIn(role);
+      }).catch(function (err) {
+        btn.disabled = false;
+        loginMessage(err && err.message === 'pin' ? 'login.errPin' : 'login.errNet');
+      });
+    });
+
+    var logoutBtn = document.getElementById('logoutBtn');
+    if (logoutBtn) logoutBtn.addEventListener('click', function () {
+      try { sessionStorage.removeItem('bsm_token'); sessionStorage.removeItem('bsm_role'); } catch (e) {}
+      resetLoginView();
+    });
+  }
+
+  /* ---------- active nav link ---------- */
+  (function () {
+    var here = (location.pathname.split('/').pop() || 'index.html');
+    document.querySelectorAll('.nav a').forEach(function (a) {
+      if (a.getAttribute('href') === here) a.classList.add('active');
+    });
+  })();
 
   apply(lang);
 })();

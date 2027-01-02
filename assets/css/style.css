@@ -221,3 +221,22 @@ p{margin:0 0 1em}
   .section{padding:54px 0}
   .hero{padding:80px 0 30px}
 }
+
+/* multi-page helpers */
+.wrap.narrow{width:min(560px,92vw)}
+.qlink{text-decoration:none;color:inherit;display:block;transition:transform .15s,box-shadow .15s}
+.qlink:hover{transform:translateY(-2px);box-shadow:0 14px 34px rgba(77,16,16,.16)}
+.qlink h3{color:var(--maroon)}
+.nav a.active{color:#7a1f1f;border-bottom-color:#7a1f1f}
+.login-panel{margin-top:16px;padding:16px 18px;border:1px solid var(--line);border-radius:12px;background:var(--cream)}
+
+/* English text is wider: keep the header on one line */
+html[lang="en"] .nav a{font-size:12.5px}
+html[lang="en"] .nav{gap:11px}
+html[lang="en"] .brand-text strong{font-size:22px}
+html[lang="en"] .brand-text small{font-size:12.5px}
+html[lang="en"] .header-row{gap:10px}
+@media (max-width:1100px){
+  html[lang="en"] .nav a{font-size:11.5px}
+  html[lang="en"] .nav{gap:8px}
+}
