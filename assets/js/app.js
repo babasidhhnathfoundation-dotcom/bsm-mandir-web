@@ -285,7 +285,34 @@
     "d3t": { hi: "PAN कार्ड", en: "PAN card" },
     "d4t": { hi: "TAN आवंटन पत्र", en: "TAN allotment letter" },
     "d5t": { hi: "आम सूचना — पृष्ठ 1", en: "Public notice — page 1" },
-    "d6t": { hi: "आम सूचना — पृष्ठ 2", en: "Public notice — page 2" }
+    "d6t": { hi: "आम सूचना — पृष्ठ 2", en: "Public notice — page 2" },
+
+    "dl.h2": { hi: "डाउनलोड", en: "Downloads" },
+    "dl.lead": { hi: "ऐप, पंजीयन दस्तावेज़, सूचना, मीडिया और अन्य फ़ाइलें — श्रेणी के हिसाब से।", en: "App, registration documents, notices, media and other files — by category." },
+    "dl.catApp": { hi: "ऐप", en: "App" },
+    "dl.catDocs": { hi: "दस्तावेज़", en: "Documents" },
+    "dl.catNotice": { hi: "सूचना", en: "Notice" },
+    "dl.catMedia": { hi: "मीडिया", en: "Media" },
+    "dl.catMisc": { hi: "अन्य", en: "Misc" },
+    "dl.catAppH": { hi: "ऐप (Android)", en: "App (Android)" },
+    "dl.catDocsH": { hi: "दस्तावेज़ (पंजीयन)", en: "Documents (registration)" },
+    "dl.catNoticeH": { hi: "सूचना", en: "Notice" },
+    "dl.catMediaH": { hi: "मीडिया", en: "Media" },
+    "dl.catMiscH": { hi: "अन्य", en: "Misc" },
+    "dl.appName": { hi: "बाबा सिद्धनाथ मंदिर Android ऐप", en: "Baba Siddhnath Mandir Android app" },
+    "dl.appSub": { hi: "APK · Android · दान, दर्शन और बुकिंग सब एक ऐप में", en: "APK · Android · donations, darshan and bookings in one app" },
+    "dl.appBtn": { hi: "ऐप डाउनलोड करें", en: "Download app" },
+    "m1t": { hi: "बाबा सिद्धेश्वर नाथ मंदिर — फ़ोटो", en: "Baba Siddheshwar Nath temple — photo" },
+    "m2t": { hi: "मंदिर परिसर, बराबर पहाड़", en: "Temple premises, Barabar Hills" },
+    "m3t": { hi: "गर्भगृह से दर्शन", en: "Darshan from the sanctum" },
+    "m4t": { hi: "सावन मेला (कलात्मक चित्र)", en: "Sawan fair (artist's impression)" },
+    "m5t": { hi: "प्रस्तावित धर्मशाला (कलात्मक चित्र)", en: "Proposed dharamshala (artist's impression)" },
+    "x1t": { hi: "दान UPI QR कोड", en: "Donation UPI QR code" },
+    "x2t": { hi: "मंदिर लोगो", en: "Temple logo" },
+    "x3t": { hi: "RGT Memorial Foundation लोगो", en: "RGT Memorial Foundation logo" },
+
+    "appnote.text": { hi: "बाबा सिद्धनाथ मंदिर का Android ऐप डाउनलोड सेक्शन से डाउनलोड करें — ऐप से दान, दर्शन और सभी बुकिंग आसानी से करें।", en: "Download the Baba Siddhnath Mandir Android app from the Downloads section — donate, darshan and all bookings easily in the app." },
+    "appnote.link": { hi: "ऐप डाउनलोड करें", en: "Download the app" }
   };
 
   var lang = "hi";
