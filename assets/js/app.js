@@ -494,6 +494,7 @@
     "bh.h2": { hi: "बाबा सिद्धनाथ की महिमा", en: "Baba Siddhnath ki Mahima" },
     "bh.sub": { hi: "BSMJSF (मंदिर का आधिकारिक YouTube चैनल) से — लगातार चलता रहेगा", en: "From BSMJSF (the temple's official YouTube channel) — plays on in a loop" },
     "bh.copy": { hi: "© BSMJSF · सर्वाधिकार सुरक्षित", en: "© BSMJSF · All rights reserved" },
+    "bh.hint": { hi: "आवाज़ बंद करने के लिए 🔊 दबाएँ · गाना बदलने के लिए ⏭ दबाएँ", en: "Press 🔊 to mute · press ⏭ to change the song" },
 
     "foot.visits": { hi: "कुल दर्शक", en: "Total visitors" },
     "foot.copy": { hi: "बाबा सिद्धनाथ मंदिर जीर्णोद्धार सेवा फाउंडेशन · सर्वाधिकार सुरक्षित", en: "Baba Siddhnath Mandir Jirnodhar Seva Foundation · All rights reserved" }

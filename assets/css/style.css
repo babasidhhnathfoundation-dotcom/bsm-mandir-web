@@ -381,8 +381,8 @@ html[lang="en"] .nav a{padding:4px 3px}
 .player-singer{font-size:24px;line-height:1}
 
 /* player: YouTube channel cover watermark + copyright corner */
-.player{position:relative;overflow:hidden}
-.player::before{content:"";position:absolute;inset:0;pointer-events:none;
+.player{position:relative;overflow:visible}
+.player::before{content:"";position:absolute;inset:0;pointer-events:none;border-radius:16px;
   background:url('../img/yt-channel.jpg') right center/auto 190% no-repeat;opacity:.13;filter:saturate(.8)}
 .player>*{position:relative;z-index:1}
 .player-copy{position:absolute;right:14px;bottom:5px;z-index:2;font-size:11px;font-weight:700;color:#8a5a2b;letter-spacing:.02em}
@@ -403,3 +403,10 @@ html[lang="en"] .nav a{padding:4px 3px}
 .foot-visits{font-size:14px;color:#f0d9c0}
 .foot-visits strong{color:#ffd9a8}
 .foot-copy{font-size:13px;color:#d9bfa8;margin-top:4px}
+
+/* player hover hint: mute / next instructions */
+.player-hint{position:absolute;right:14px;top:-34px;z-index:5;padding:5px 11px;border-radius:9px;
+  background:#7a1f1f;color:#fff;font-size:12px;font-weight:700;white-space:nowrap;
+  opacity:0;transform:translateY(5px);transition:opacity .15s,transform .15s;pointer-events:none}
+.player:hover .player-hint,.player:focus-within .player-hint{opacity:1;transform:translateY(0)}
+@media (max-width:600px){ .player-hint{font-size:11px;right:8px;top:-30px} }
