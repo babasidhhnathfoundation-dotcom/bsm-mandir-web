@@ -391,3 +391,15 @@ html[lang="en"] .nav a{padding:4px 3px}
 /* player logo: RGT Memorial Foundation */
 .player-logo{display:inline-flex;align-items:center;justify-content:center;width:64px;height:46px;flex:0 0 auto;border-radius:8px;overflow:hidden;background:#fff;box-shadow:0 1px 3px rgba(120,60,0,.18)}
 .player-logo img{width:100%;height:100%;object-fit:contain;display:block}
+
+/* hero date/time/weather widget */
+.hero-widget{display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 16px;padding:7px 14px;
+  border-radius:999px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.32);
+  font-size:14px;font-weight:700;color:#fff6e2;backdrop-filter:blur(4px)}
+.hw-sep{opacity:.6}
+@media (max-width:600px){ .hero-widget{font-size:12.5px;gap:7px;padding:6px 11px} }
+
+/* footer: viewer count + copyright */
+.foot-visits{font-size:14px;color:#f0d9c0}
+.foot-visits strong{color:#ffd9a8}
+.foot-copy{font-size:13px;color:#d9bfa8;margin-top:4px}

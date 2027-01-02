@@ -493,7 +493,10 @@
     "bh.kicker": { hi: "भजन", en: "Bhajan" },
     "bh.h2": { hi: "बाबा सिद्धनाथ की महिमा", en: "Baba Siddhnath ki Mahima" },
     "bh.sub": { hi: "BSMJSF (मंदिर का आधिकारिक YouTube चैनल) से — लगातार चलता रहेगा", en: "From BSMJSF (the temple's official YouTube channel) — plays on in a loop" },
-    "bh.copy": { hi: "© BSMJSF · सर्वाधिकार सुरक्षित", en: "© BSMJSF · All rights reserved" }
+    "bh.copy": { hi: "© BSMJSF · सर्वाधिकार सुरक्षित", en: "© BSMJSF · All rights reserved" },
+
+    "foot.visits": { hi: "कुल दर्शक", en: "Total visitors" },
+    "foot.copy": { hi: "बाबा सिद्धनाथ मंदिर जीर्णोद्धार सेवा फाउंडेशन · सर्वाधिकार सुरक्षित", en: "Baba Siddhnath Mandir Jirnodhar Seva Foundation · All rights reserved" }
   };
 
   var lang = "hi";
@@ -1273,6 +1276,69 @@
     if (lb) lb.addEventListener("click", function () { setNow(); });
     window.addEventListener("beforeunload", saveTime);
     setInterval(function () { if (ready && player.getPlayerState() === 1) saveTime(); }, 5000);
+  })();
+
+  /* ---------- footer: copyright year + visitor count ---------- */
+  (function () {
+    var yr = document.getElementById("copyYear");
+    if (yr) yr.textContent = String(new Date().getFullYear());
+    var el = document.getElementById("visitCount");
+    if (!el) return;
+    var seen = false;
+    try { seen = sessionStorage.getItem("bsm-visit") === "1"; } catch (e) {}
+    var url = "https://bsm-visitors.babasidhhnathfoundation.workers.dev/" + (seen ? "" : "hit");
+    try { sessionStorage.setItem("bsm-visit", "1"); } catch (e) {}
+    fetch(url, { cache: "no-store" })
+      .then(function (r) { return r.json(); })
+      .then(function (d) { el.textContent = Number(d.count || 0).toLocaleString("en-IN"); })
+      .catch(function () { el.textContent = "—"; });
+  })();
+
+  /* ---------- home hero: date, time, weather (Barabar Pahad) ---------- */
+  (function () {
+    var dEl = document.getElementById("hwDate");
+    if (!dEl) return;
+    var tEl = document.getElementById("hwTime");
+    var wEl = document.getElementById("hwWeather");
+    var wDesc = {
+      0: ["साफ़ आसमान", "clear sky"], 1: ["मुख्यतः साफ़", "mainly clear"], 2: ["आंशिक बादल", "partly cloudy"],
+      3: ["बादल", "overcast"], 45: ["कोहरा", "fog"], 48: ["कोहरा", "fog"],
+      51: ["बूँदाबाँदी", "light drizzle"], 53: ["बूँदाबाँदी", "drizzle"], 55: ["बूँदाबाँदी", "drizzle"],
+      61: ["हल्की बारिश", "light rain"], 63: ["बारिश", "rain"], 65: ["तेज़ बारिश", "heavy rain"],
+      66: ["जमी बारिश", "freezing rain"], 67: ["जमी बारिश", "freezing rain"],
+      71: ["बर्फ़बारी", "snow"], 73: ["बर्फ़बारी", "snow"], 75: ["बर्फ़बारी", "snow"], 77: ["बर्फ़बारी", "snow"],
+      80: ["बारिश की बौछारें", "rain showers"], 81: ["बारिश की बौछारें", "rain showers"], 82: ["तेज़ बौछारें", "heavy showers"],
+      85: ["बर्फ़ की बौछारें", "snow showers"], 86: ["बर्फ़ की बौछारें", "snow showers"],
+      95: ["आंधी-तूफ़ान", "thunderstorm"], 96: ["ओलों सहित तूफ़ान", "thunderstorm with hail"], 99: ["ओलों सहित तूफ़ान", "thunderstorm with hail"]
+    };
+    function pad(n) { return n < 10 ? "0" + n : "" + n; }
+    function tick() {
+      var now = new Date();
+      var loc = lang === "hi" ? "hi-IN" : "en-IN";
+      dEl.textContent = now.toLocaleDateString(loc, { timeZone: "Asia/Kolkata", weekday: "long", day: "numeric", month: "long", year: "numeric" });
+      if (tEl) tEl.textContent = now.toLocaleTimeString("en-IN", { timeZone: "Asia/Kolkata", hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: true }) + " IST";
+    }
+    tick();
+    setInterval(tick, 1000);
+    var lb = document.getElementById("langBtn");
+    if (lb) lb.addEventListener("click", tick);
+
+    function showWeather(t, code, hum) {
+      if (!wEl) return;
+      var d = wDesc[code] || ["", ""];
+      var name = lang === "hi" ? d[0] : d[1];
+      wEl.textContent = Math.round(t) + "°C · " + name + (hum ? " · " + Math.round(hum) + "% नमी" : "");
+    }
+    fetch("https://api.open-meteo.com/v1/forecast?latitude=25.01&longitude=84.98&current=temperature_2m,relative_humidity_2m,weather_code&timezone=Asia%2FKolkata")
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        var c = d && d.current;
+        if (!c) return;
+        window.__hwW = [c.temperature_2m, c.weather_code, c.relative_humidity_2m];
+        showWeather(c.temperature_2m, c.weather_code, c.relative_humidity_2m);
+      })
+      .catch(function () { if (wEl) wEl.textContent = "—"; });
+    if (lb) lb.addEventListener("click", function () { if (window.__hwW) showWeather(window.__hwW[0], window.__hwW[1], window.__hwW[2]); });
   })();
 
   apply(lang);
