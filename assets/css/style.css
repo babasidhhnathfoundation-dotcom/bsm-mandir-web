@@ -379,3 +379,11 @@ html[lang="en"] .nav a{padding:4px 3px}
 
 /* player icons: diya + singer */
 .player-singer{font-size:24px;line-height:1}
+
+/* player: YouTube channel cover watermark + copyright corner */
+.player{position:relative;overflow:hidden}
+.player::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:url('../img/yt-channel.jpg') right center/auto 190% no-repeat;opacity:.13;filter:saturate(.8)}
+.player>*{position:relative;z-index:1}
+.player-copy{position:absolute;right:14px;bottom:5px;z-index:2;font-size:11px;font-weight:700;color:#8a5a2b;letter-spacing:.02em}
+@media (max-width:600px){ .player-copy{font-size:10px;right:10px} }

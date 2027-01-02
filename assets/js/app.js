@@ -492,7 +492,8 @@
 
     "bh.kicker": { hi: "भजन", en: "Bhajan" },
     "bh.h2": { hi: "बाबा सिद्धनाथ की महिमा", en: "Baba Siddhnath ki Mahima" },
-    "bh.sub": { hi: "मंदिर के YouTube चैनल से — लगातार चलता रहेगा", en: "From the temple's YouTube channel — plays on in a loop" }
+    "bh.sub": { hi: "BSMJSF (मंदिर का आधिकारिक YouTube चैनल) से — लगातार चलता रहेगा", en: "From BSMJSF (the temple's official YouTube channel) — plays on in a loop" },
+    "bh.copy": { hi: "© BSMJSF · सर्वाधिकार सुरक्षित", en: "© BSMJSF · All rights reserved" }
   };
 
   var lang = "hi";
