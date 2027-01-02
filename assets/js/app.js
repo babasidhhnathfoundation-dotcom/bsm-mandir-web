@@ -74,6 +74,7 @@
     "rt.vidTitle": { hi: "वीडियो — Bihar Tourism (आधिकारिक YouTube चैनल) से", en: "Videos — from Bihar Tourism (official YouTube channel)" },
     "rt.v1": { hi: "शिव सर्किट — हरिहर नाथ, कोटेश्वरनाथ, सिद्धेश्वरनाथ, बराबर गुफाएँ | स्रोत: Bihar Tourism (आधिकारिक YouTube चैनल)", en: "Shiv Circuit — Harihar Nath, Koteswarnath, Siddheshwarnath, Barabar Caves | source: Bihar Tourism (official YouTube channel)" },
     "rt.v2": { hi: "बराबर गुफाएँ — जहानाबाद, बिहार (Discovery Channel) | स्रोत: Bihar Tourism (आधिकारिक YouTube चैनल)", en: "Barabar Caves — Jehanabad, Bihar (Discovery Channel) | source: Bihar Tourism (official YouTube channel)" },
+    "rt.v3": { hi: "बराबर / वाणावर रोपवे — Matargashti vlogs (YouTube) | स्रोत एवं श्रेय: Matargashti (@Matargashtivlogs)", en: "Barabar / Vanavar ropeway — Matargashti vlogs (YouTube) | source and credit: Matargashti (@Matargashtivlogs)" },
 
     "it.p1": { hi: "बराबर पहाड़ और यहाँ का सिद्धनाथ मंदिर — दोनों का इतिहास हज़ारों साल पुराना है। पहाड़ पर सम्राट अशोक के काल की गुफाएँ हैं, और सबसे ऊँची चोटी पर गुप्त काल का शिव मंदिर।", en: "The Barabar hill and its Siddhnath temple both have a history thousands of years old. The hill holds caves of Emperor Ashoka's time, and on the highest peak a Shiva temple of the Gupta period." },
     "t0w": { hi: "प्राचीन नाम", en: "Ancient names" },
