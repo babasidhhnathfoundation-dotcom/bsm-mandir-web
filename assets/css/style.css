@@ -351,3 +351,18 @@ html[lang="en"] .nav a{padding:4px 3px}
   background-image:var(--ph-img);background-position:right center;background-size:cover;background-repeat:no-repeat;
   -webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,0) 0%,rgba(0,0,0,.35) 45%,#000 100%);
   mask-image:linear-gradient(90deg,rgba(0,0,0,0) 0%,rgba(0,0,0,.35) 45%,#000 100%)}
+
+/* bhajan media player (home page) */
+.bhajan-sec{padding-top:10px}
+.player{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:14px 18px;border-radius:16px;
+  background:linear-gradient(120deg,#fff6e4,#ffe2b4);border:1px solid var(--line);box-shadow:0 8px 22px rgba(150,90,20,.12)}
+.player-art{font-size:26px;line-height:1}
+.player-meta{display:flex;flex-direction:column;flex:1;min-width:170px}
+.player-meta strong{font-size:17px;color:var(--maroon)}
+.player-meta span{font-size:13px;color:#7a5a3a}
+.player-ctrls{display:flex;gap:8px}
+.player-btn{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--maroon);
+  font-size:16px;cursor:pointer;display:grid;place-items:center;transition:background .15s,color .15s,transform .12s}
+.player-btn:hover{background:var(--maroon);color:#fff;transform:translateY(-1px)}
+.player-yt{position:absolute;left:-9999px;top:0;width:200px;height:120px;opacity:0;pointer-events:none}
+@media (max-width:600px){ .player{padding:12px 14px} .player-btn{width:40px;height:40px} }

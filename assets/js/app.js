@@ -488,7 +488,11 @@
     "x3t": { hi: "RGT Memorial Foundation लोगो", en: "RGT Memorial Foundation logo" },
 
     "appnote.text": { hi: "बाबा सिद्धनाथ मंदिर का Android ऐप डाउनलोड सेक्शन से डाउनलोड करें — ऐप से दान, दर्शन और सभी बुकिंग आसानी से करें।", en: "Download the Baba Siddhnath Mandir Android app from the Downloads section — donate, darshan and all bookings easily in the app." },
-    "appnote.link": { hi: "ऐप डाउनलोड करें", en: "Download the app" }
+    "appnote.link": { hi: "ऐप डाउनलोड करें", en: "Download the app" },
+
+    "bh.kicker": { hi: "भजन", en: "Bhajan" },
+    "bh.h2": { hi: "बाबा सिद्धनाथ की महिमा", en: "Baba Siddhnath ki Mahima" },
+    "bh.sub": { hi: "मंदिर के YouTube चैनल से — लगातार चलता रहेगा", en: "From the temple's YouTube channel — plays on in a loop" }
   };
 
   var lang = "hi";
@@ -1154,6 +1158,65 @@
     document.querySelectorAll('.nav a').forEach(function (a) {
       if (a.getAttribute('href') === here) a.classList.add('active');
     });
+  })();
+
+  /* ---------- bhajan media player (home page) ---------- */
+  (function () {
+    var box = document.getElementById("bhajanYt");
+    if (!box) return;
+    var songs = [
+      { id: "S9d9w5VQMMQ", hi: "बाबा सिद्धनाथ की महिमा", en: "Baba Siddhnath ki Mahima" },
+      { id: "9WaMSgw8UyE", hi: "बाबा सिद्धेश्वर नाथ की कृपा", en: "Baba Sidheshwar Nath ki Kripa" }
+    ];
+    var idx = 0, player = null, ready = false;
+    var nowEl = document.getElementById("bhajanNow");
+    var playIco = document.getElementById("bhajanPlayIco");
+    var muteIco = document.getElementById("bhajanMuteIco");
+    var playBtn = document.getElementById("bhajanPlay");
+    var muteBtn = document.getElementById("bhajanMute");
+    var nextBtn = document.getElementById("bhajanNext");
+
+    function setNow() { if (nowEl) nowEl.textContent = songs[idx][lang] || songs[idx].hi; }
+    function refreshIcons() {
+      if (!player || !ready) return;
+      var st = player.getPlayerState(); if (playIco) playIco.textContent = (st === 1 || st === 3) ? "❚❚" : "▶";
+      if (muteIco) muteIco.textContent = player.isMuted() ? "🔇" : "🔊";
+    }
+    function nextSong() {
+      idx = (idx + 1) % songs.length;
+      setNow();
+      if (player && ready) { player.loadVideoById(songs[idx].id); player.playVideo(); }
+    }
+    function createPlayer() {
+      if (player) return;
+      player = new YT.Player("bhajanYt", {
+        height: "120", width: "200", videoId: songs[0].id,
+        playerVars: { autoplay: 0, controls: 0, disablekb: 1, playsinline: 1, rel: 0, modestbranding: 1 },
+        events: {
+          onReady: function () { ready = true; setNow(); refreshIcons(); try { player.playVideo(); } catch (e) {} },
+          onStateChange: function (e) { if (e.data === 0) nextSong(); refreshIcons(); }
+        }
+      });
+    }
+    if (window.YT && window.YT.Player) createPlayer();
+    else {
+      window.onYouTubeIframeAPIReady = createPlayer;
+      var s = document.createElement("script");
+      s.src = "https://www.youtube.com/iframe_api";
+      document.head.appendChild(s);
+    }
+    if (playBtn) playBtn.addEventListener("click", function () {
+      if (!ready) return;
+      if (player.getPlayerState() === 1) player.pauseVideo(); else player.playVideo();
+    });
+    if (muteBtn) muteBtn.addEventListener("click", function () {
+      if (!ready) return;
+      if (player.isMuted()) player.unMute(); else player.mute();
+      setTimeout(refreshIcons, 150);
+    });
+    if (nextBtn) nextBtn.addEventListener("click", nextSong);
+    var lb = document.getElementById("langBtn");
+    if (lb) lb.addEventListener("click", function () { setNow(); });
   })();
 
   apply(lang);
