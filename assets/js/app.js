@@ -122,6 +122,10 @@
     "gl.ref1": { hi: "मीडिया डाउनलोड करें", en: "Download media" },
     "gl.ytNote": { hi: "बाबा सिद्धनाथ मंदिर के YouTube चैनल पर दर्शन, आरती और मंदिर के वीडियो देखें।", en: "Watch darshan, aarti and temple videos on the Baba Siddhnath Mandir YouTube channel." },
     "gl.ytLink": { hi: "YouTube चैनल देखें", en: "Visit the YouTube channel" },
+    "yt.title": { hi: "बाबा सिद्धनाथ मंदिर का आधिकारिक YouTube चैनल — BSMJSF", en: "Baba Siddhnath Mandir's official YouTube channel — BSMJSF" },
+    "yt.sub": { hi: "दर्शन, आरती, सावन मेला और मंदिर की झलक के वीडियो — नए वीडियो के लिए चैनल Subscribe करें और घंटी दबाएँ।", en: "Videos of darshan, aarti, Sawan mela and the temple — Subscribe to the channel and press the bell for new videos." },
+    "yt.subBtn": { hi: "Subscribe करें", en: "Subscribe" },
+    "yt.visitBtn": { hi: "चैनल देखें", en: "Visit the channel" },
 
     "fd.ref1": { hi: "MCA पर CIN सत्यापित करें", en: "Verify the CIN on MCA" },
     "fd.ref2": { hi: "पंजीयन दस्तावेज़ डाउनलोड", en: "Download registration documents" },

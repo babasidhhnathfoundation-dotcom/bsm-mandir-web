@@ -417,3 +417,20 @@ html[lang="en"] .nav a{padding:4px 3px}
 .vid iframe{display:block;width:100%;aspect-ratio:16/9;border:0}
 .vid figcaption{padding:8px 12px;font-size:12.5px;color:var(--muted);font-weight:600}
 @media (max-width:760px){ .vids{grid-template-columns:1fr} }
+
+/* YouTube channel promo card */
+.yt-promo-sec{padding:26px 0 6px}
+.yt-card{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:16px 20px;border-radius:16px;
+  background:linear-gradient(120deg,#7a1f1f,#b34700 60%,#c9660f);color:#fff7e6;
+  box-shadow:0 10px 26px rgba(120,40,10,.22)}
+.yt-play{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:#fff;color:#c0272d;font-size:20px;flex:0 0 auto}
+.yt-txt{display:flex;flex-direction:column;flex:1;min-width:220px}
+.yt-txt strong{font-size:17px;color:#fff3d6}
+.yt-txt span{font-size:13.5px;color:#ffe3bd}
+.yt-btns{display:flex;gap:10px;flex-wrap:wrap}
+.yt-btn{display:inline-block;text-decoration:none;font-weight:800;font-size:14px;padding:9px 18px;border-radius:999px;
+  background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.45);color:#fff}
+.yt-btn:hover{background:#fff;color:#7a1f1f}
+.yt-btn.primary{background:#ffd45e;border-color:#ffd45e;color:#4a2400}
+.yt-btn.primary:hover{background:#fff;border-color:#fff;color:#7a1f1f}
+@media (max-width:600px){ .yt-card{padding:14px} .yt-play{width:44px;height:44px} .yt-txt strong{font-size:15px} }
