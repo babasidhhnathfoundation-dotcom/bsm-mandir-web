@@ -354,18 +354,18 @@ html[lang="en"] .nav a{padding:4px 3px}
 
 /* bhajan media player (home page) */
 .bhajan-sec{padding-top:10px}
-.player{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:14px 18px;border-radius:16px;
+.player{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:7px 14px;border-radius:14px;
   background:linear-gradient(120deg,#fff6e4,#ffe2b4);border:1px solid var(--line);box-shadow:0 8px 22px rgba(150,90,20,.12)}
 .player-art{font-size:26px;line-height:1}
 .player-meta{display:flex;flex-direction:column;flex:1;min-width:170px}
-.player-meta strong{font-size:17px;color:var(--maroon)}
-.player-meta span{font-size:13px;color:#7a5a3a}
-.player-ctrls{display:flex;gap:8px}
-.player-btn{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--maroon);
-  font-size:16px;cursor:pointer;display:grid;place-items:center;transition:background .15s,color .15s,transform .12s}
+.player-meta strong{font-size:14.5px;line-height:1.25;color:var(--maroon)}
+.player-meta span{font-size:11.5px;line-height:1.3;color:#7a5a3a}
+.player-ctrls{display:flex;gap:6px;margin-bottom:14px}
+.player-btn{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--maroon);
+  font-size:13px;cursor:pointer;display:grid;place-items:center;transition:background .15s,color .15s,transform .12s}
 .player-btn:hover{background:var(--maroon);color:#fff;transform:translateY(-1px)}
 .player-yt{position:absolute;left:-9999px;top:0;width:200px;height:120px;opacity:0;pointer-events:none}
-@media (max-width:600px){ .player{padding:12px 14px} .player-btn{width:40px;height:40px} }
+@media (max-width:600px){ .player{padding:6px 11px} .player-btn{width:30px;height:30px;font-size:12px} }
 
 /* compact home page */
 .bhajan-sec{padding:18px 0 8px}
@@ -383,13 +383,13 @@ html[lang="en"] .nav a{padding:4px 3px}
 /* player: YouTube channel cover watermark + copyright corner */
 .player{position:relative;overflow:visible}
 .player::before{content:"";position:absolute;inset:0;pointer-events:none;border-radius:16px;
-  background:url('../img/yt-channel.jpg') right center/auto 190% no-repeat;opacity:.13;filter:saturate(.8)}
-.player>*{position:relative;z-index:1}
-.player-copy{position:absolute;right:14px;bottom:5px;z-index:2;font-size:11px;font-weight:700;color:#8a5a2b;letter-spacing:.02em}
-@media (max-width:600px){ .player-copy{font-size:10px;right:10px} }
+  background:url('../img/yt-channel.jpg') right center/auto 125% no-repeat;opacity:.13;filter:saturate(.8)}
+.player>*:not(.player-yt):not(.player-hint):not(.player-copy){position:relative;z-index:1}
+.player-copy{position:absolute;right:12px;bottom:1px;z-index:2;font-size:9.5px;line-height:1.2;font-weight:700;color:#8a5a2b;letter-spacing:.02em}
+@media (max-width:600px){ .player-copy{font-size:8.5px;right:9px} }
 
 /* player logo: RGT Memorial Foundation */
-.player-logo{display:inline-flex;align-items:center;justify-content:center;width:64px;height:46px;flex:0 0 auto;border-radius:8px;overflow:hidden;background:#fff;box-shadow:0 1px 3px rgba(120,60,0,.18)}
+.player-logo{display:inline-flex;align-items:center;justify-content:center;width:44px;height:31px;flex:0 0 auto;border-radius:7px;overflow:hidden;background:#fff;box-shadow:0 1px 3px rgba(120,60,0,.18)}
 .player-logo img{width:100%;height:100%;object-fit:contain;display:block}
 
 /* hero date/time/weather widget */
@@ -405,8 +405,8 @@ html[lang="en"] .nav a{padding:4px 3px}
 .foot-copy{font-size:13px;color:#d9bfa8;margin-top:4px}
 
 /* player hover hint: mute / next instructions */
-.player-hint{position:absolute;right:14px;top:-34px;z-index:5;padding:5px 11px;border-radius:9px;
-  background:#7a1f1f;color:#fff;font-size:12px;font-weight:700;white-space:nowrap;
+.player-hint{position:absolute;right:14px;top:-30px;z-index:5;padding:4px 10px;border-radius:9px;
+  background:#7a1f1f;color:#fff;font-size:11px;font-weight:700;white-space:nowrap;
   opacity:0;transform:translateY(5px);transition:opacity .15s,transform .15s;pointer-events:none}
 .player:hover .player-hint,.player:focus-within .player-hint{opacity:1;transform:translateY(0)}
 @media (max-width:600px){ .player-hint{font-size:11px;right:8px;top:-30px} }
