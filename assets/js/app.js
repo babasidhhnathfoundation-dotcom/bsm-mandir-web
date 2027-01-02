@@ -101,6 +101,8 @@
 
     "gl.more": { hi: "और तस्वीरें डाउनलोड सेक्शन के मीडिया में हैं।", en: "More photos are in the Media category of the Downloads section." },
     "gl.ref1": { hi: "मीडिया डाउनलोड करें", en: "Download media" },
+    "gl.ytNote": { hi: "बाबा सिद्धनाथ मंदिर के YouTube चैनल पर दर्शन, आरती और मंदिर के वीडियो देखें।", en: "Watch darshan, aarti and temple videos on the Baba Siddhnath Mandir YouTube channel." },
+    "gl.ytLink": { hi: "YouTube चैनल देखें", en: "Visit the YouTube channel" },
 
     "fd.ref1": { hi: "MCA पर CIN सत्यापित करें", en: "Verify the CIN on MCA" },
     "fd.ref2": { hi: "पंजीयन दस्तावेज़ डाउनलोड", en: "Download registration documents" },
