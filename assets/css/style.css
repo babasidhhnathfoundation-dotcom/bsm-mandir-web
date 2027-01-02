@@ -293,3 +293,11 @@ html[lang="en"] .header-row{gap:10px}
   .nav{gap:5px}
   html[lang="en"] .nav a{font-size:10px}
 }
+
+/* sampark: email card — email ek hi line me */
+.contact-grid .card-email{grid-column:span 2}
+.contact-grid .card-email p a{white-space:nowrap;word-break:normal;font-size:15px}
+@media (max-width:860px){
+  .contact-grid .card-email{grid-column:auto}
+  .contact-grid .card-email p a{font-size:13px}
+}
