@@ -240,3 +240,14 @@ html[lang="en"] .header-row{gap:10px}
   html[lang="en"] .nav a{font-size:11.5px}
   html[lang="en"] .nav{gap:8px}
 }
+
+/* dashboard */
+.dash{margin-top:22px}
+.dash-stats{list-style:none;padding:0;margin:14px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+.dash-stats li{background:var(--cream);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.dash-stats span{display:block;font-size:12.5px;color:var(--muted);font-weight:600}
+.dash-stats strong{font-size:20px;color:var(--maroon)}
+.dash-list{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:8px}
+.dash-list li{background:var(--cream);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:14px}
+.dash-list li b{color:var(--maroon)}
+.dash h4{margin:18px 0 0;font-size:16px;color:var(--maroon)}

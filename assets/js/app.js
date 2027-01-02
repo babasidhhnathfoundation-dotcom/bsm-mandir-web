@@ -127,6 +127,23 @@
     "login.errShort": { hi: "PIN कम से कम 4 अंकों का होना चाहिए।", en: "PIN must be at least 4 digits." },
     "login.errNet": { hi: "सर्वर से संपर्क नहीं हो पाया — दोबारा कोशिश करें।", en: "Could not reach the server — please try again." },
 
+    "dash.title": { hi: "फाउंडेशन डैशबोर्ड", en: "Foundation dashboard" },
+    "dash.loading": { hi: "डेटा लोड हो रहा है…", en: "Loading data…" },
+    "dash.retry": { hi: "दोबारा कोशिश करें", en: "Try again" },
+    "dash.total": { hi: "कुल दान", en: "Total donations" },
+    "dash.today": { hi: "आज का दान", en: "Today's donations" },
+    "dash.count": { hi: "दान की संख्या", en: "Donations count" },
+    "dash.pending": { hi: "सत्यापन लंबित", en: "Pending verification" },
+    "dash.rooms": { hi: "कमरे (भरे/कुल)", en: "Rooms (occupied/total)" },
+    "dash.alerts": { hi: "अलर्ट (आज/कुल)", en: "Alerts (today/total)" },
+    "dash.ann": { hi: "घोषणा कतार", en: "Announcement queue" },
+    "dash.projects": { hi: "परियोजनाएँ", en: "Projects" },
+    "dash.donations": { hi: "हाल के दान", en: "Recent donations" },
+    "dash.empty": { hi: "कोई प्रविष्टि नहीं।", en: "No entries." },
+    "dash.errAuth": { hi: "सत्र समाप्त — फिर लॉगिन करें।", en: "Session expired — log in again." },
+    "dash.errForbidden": { hi: "इस श्रेणी को यह डेटा देखने की अनुमति नहीं है।", en: "This category is not allowed to view this data." },
+    "dash.errNet": { hi: "डेटा लोड नहीं हो पाया — दोबारा कोशिश करें।", en: "Could not load data — please try again." },
+
     "gallery.kicker": { hi: "गैलरी", en: "Gallery" },
     "gallery.h2": { hi: "मंदिर की झलक", en: "Glimpses of the temple" },
     "g1": { hi: "मंदिर परिसर, बराबर पहाड़", en: "Temple premises, Barabar Hills" },
@@ -365,12 +382,14 @@
     loginPanel.hidden = false;
     loginForm.hidden = true;
     loginWho.textContent = (lang === 'hi' ? 'श्रेणी: ' : 'Category: ') + label;
+    loadDashboard();
   }
 
   function resetLoginView() {
     if (loginPanel) loginPanel.hidden = true;
     if (loginForm) loginForm.hidden = false;
     if (loginMsg) loginMsg.textContent = '';
+    if (dashBox) dashBox.hidden = true;
   }
 
   if (loginForm) {
@@ -412,6 +431,126 @@
       resetLoginView();
     });
   }
+
+  /* ---------- foundation dashboard (backend data) ---------- */
+  var dashBox = document.getElementById('dash');
+  var dashMsg = document.getElementById('dashMsg');
+  var dashStats = document.getElementById('dashStats');
+  var dashProjects = document.getElementById('dashProjects');
+  var dashDonations = document.getElementById('dashDonations');
+
+  function t(key) { var e = T[key]; return e ? (e[lang] || e.hi) : key; }
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text !== undefined && text !== null) n.textContent = text;
+    return n;
+  }
+  function money(n) { return '\u20b9' + Number(n || 0).toLocaleString('en-IN'); }
+  function dayText(s) { try { return new Date(s).toLocaleDateString('en-IN'); } catch (e) { return ''; } }
+
+  function dashMessage(key) {
+    if (!dashMsg) return;
+    dashMsg.textContent = key ? t(key) : '';
+  }
+
+  function addStat(labelKey, value) {
+    var li = el('li');
+    li.appendChild(el('span', null, t(labelKey)));
+    li.appendChild(el('strong', null, value));
+    dashStats.appendChild(li);
+  }
+
+  function renderSummary(d) {
+    dashStats.innerHTML = '';
+    var don = d.donations || {};
+    addStat('dash.total', money(don.total_paid));
+    addStat('dash.today', money(don.today));
+    addStat('dash.count', String(don.count_paid || 0));
+    addStat('dash.pending', String(don.pending_verification || 0));
+    if (d.rooms) addStat('dash.rooms', (d.rooms.occupied || 0) + ' / ' + (d.rooms.total || 0));
+    if (d.alerts) addStat('dash.alerts', (d.alerts.today || 0) + ' / ' + (d.alerts.total || 0));
+    if (d.announcements) addStat('dash.ann', String(d.announcements.queued || 0));
+
+    dashProjects.innerHTML = '';
+    if (d.projects && d.projects.length) {
+      dashProjects.appendChild(el('h4', null, t('dash.projects')));
+      var ul = el('ul', 'dash-list');
+      d.projects.forEach(function (p) {
+        var li = el('li');
+        li.appendChild(el('b', null, p.name || ''));
+        li.appendChild(document.createTextNode(' — ' + money(p.spent) + ' / ' + money(p.target) + (p.status ? ' · ' + p.status : '')));
+        ul.appendChild(li);
+      });
+      dashProjects.appendChild(ul);
+    }
+  }
+
+  function renderDonations(rows) {
+    dashDonations.innerHTML = '';
+    if (!rows || !rows.length) return;
+    dashDonations.appendChild(el('h4', null, t('dash.donations')));
+    var ul = el('ul', 'dash-list');
+    rows.forEach(function (r) {
+      var li = el('li');
+      li.appendChild(el('b', null, r.name || '-'));
+      li.appendChild(document.createTextNode(' · ' + (r.category || '') + ' · ' + money(r.amount) + ' · ' + (r.status || '') + ' · ' + dayText(r.created_at)));
+      ul.appendChild(li);
+    });
+    dashDonations.appendChild(ul);
+  }
+
+  function renderAlerts(rows) {
+    dashStats.innerHTML = '';
+    dashProjects.innerHTML = '';
+    dashDonations.innerHTML = '';
+    if (!rows || !rows.length) { dashMessage('dash.empty'); return; }
+    dashDonations.appendChild(el('h4', null, t('dash.alerts')));
+    var ul = el('ul', 'dash-list');
+    rows.forEach(function (a) {
+      var li = el('li');
+      li.appendChild(el('b', null, (a.cam || '') + ' — ' + (a.label || '')));
+      li.appendChild(document.createTextNode(' · ' + dayText(a.created_at)));
+      ul.appendChild(li);
+    });
+    dashDonations.appendChild(ul);
+  }
+
+  function loadDashboard() {
+    if (!dashBox) return;
+    var token = '', role = '';
+    try { token = sessionStorage.getItem('bsm_token') || ''; role = sessionStorage.getItem('bsm_role') || ''; } catch (e) {}
+    if (!token) return;
+    dashBox.hidden = false;
+    dashMessage('dash.loading');
+
+    var isSecurity = role === 'security';
+    var url = API_BASE + (isSecurity ? '/api/alerts?limit=20' : '/api/admin/summary');
+
+    fetch(url, { headers: { Authorization: 'Bearer ' + token } })
+      .then(function (r) {
+        if (r.status === 401) throw new Error('auth');
+        if (r.status === 403) throw new Error('forbidden');
+        if (!r.ok) throw new Error('net');
+        return r.json();
+      })
+      .then(function (d) {
+        dashMessage('');
+        if (isSecurity) { renderAlerts(d.alerts || []); return null; }
+        renderSummary(d);
+        return fetch(API_BASE + '/api/donations?limit=10', { headers: { Authorization: 'Bearer ' + token } })
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .then(function (dd) { if (dd && dd.donations) renderDonations(dd.donations); })
+          .catch(function () {});
+      })
+      .catch(function (err) {
+        var m = err && err.message;
+        dashMessage(m === 'auth' ? 'dash.errAuth' : (m === 'forbidden' ? 'dash.errForbidden' : 'dash.errNet'));
+      });
+  }
+
+  var dashRetry = document.getElementById('dashRetry');
+  if (dashRetry) dashRetry.addEventListener('click', loadDashboard);
 
   /* ---------- active nav link ---------- */
   (function () {
